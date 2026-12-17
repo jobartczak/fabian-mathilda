@@ -102,7 +102,7 @@ h1, h2, h3 {
 
 .main-nav {
     width: 100%;
-    padding: 25px 6%;
+    padding: 18px 6%;
     background: var(--blue);
     color: var(--yellow);
     position: relative;
@@ -121,7 +121,7 @@ h1, h2, h3 {
 .nav-initials {
     font-family: var(--font-script);
     font-size: 32px;
-    color: var(--blue);
+    color: var(--yellow);
 }
 
 .nav-links {
@@ -131,9 +131,9 @@ h1, h2, h3 {
 }
 
 .nav-links a {
-    font-family: var(--font-body);
+    font-family: var(--font-script);
     font-size: 16px;
-    color: var(--blue);
+    color: var(--yellow);
     text-decoration: none;
     transition: opacity 0.2s ease;
 }
