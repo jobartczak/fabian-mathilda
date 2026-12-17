@@ -6,55 +6,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Vårt bröllop</title>
+    <title>Fabian & Mathilda</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="wedding-page">
+    <!-- NAVIGATION -->
+    <header class="navigation">
 
-        <!-- TOP -->
-        <section class="top-section">
-            <div class="headline-area">
-                <h1>Vi ska gifta oss!</h1>
+        <a href="#" class="nav-logo">F & M</a>
+
+        <nav class="nav-links">
+            <a href="#info">info</a>
+            <a href="#osa">o.s.a</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- YELLOW HERO -->
+        <div class="yellow-section">
+
+            <!-- CURVED HEADLINE -->
+            <section class="top-section">
+
+                <div class="headline-area">
+
+                    <svg class="curved-headline"
+                         viewBox="0 0 600 150"
+                         role="img"
+                         aria-label="Vi ska gifta oss">
+
+                        <defs>
+                            <path id="headline-arc"
+                                  d="M 30,125 Q 300,-35 570,125" />
+                        </defs>
+
+                        <text>
+                            <textPath href="#headline-arc"
+                                      startOffset="50%"
+                                      text-anchor="middle">
+                                Vi ska gifta oss
+                            </textPath>
+                        </text>
+
+                    </svg>
+
+                </div>
+
+            </section>
+
+
+            <!-- MAIN COMPOSITION -->
+            <section class="composition">
+
+                <div class="side-content side-left">
+                    <!-- Left-side content -->
+                </div>
+
+                <div class="illustration-area">
+                    <!-- Main illustration goes here -->
+                </div>
+
+                <div class="side-content side-right">
+                    <!-- Right-side content -->
+                </div>
+
+            </section>
+
+
+            <!-- NAMES -->
+            <section class="bottom-section">
+
+                <div class="names-area">
+                    <p>Fabian Solberg & Mathilda Vinqvist</p>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- WHITE INFORMATION SECTION -->
+        <section class="white-section" id="info">
+
+            <div class="white-content">
+
+                <!-- Wedding information goes here -->
+
             </div>
-        </section>
 
+            <div class="rsvp-content" id="osa">
 
-        <!-- MIDDLE -->
-        <section class="composition">
+                <!-- RSVP information goes here -->
 
-            <div class="side-content side-left">
-                <p>22 AUG 2027</p>
-            </div>
-
-            <div class="illustration-area">
-                <p>ILLUSTRATION</p>
-            </div>
-
-            <div class="side-content side-right">
-                <p>SAVE THE DATE</p>
-            </div>
-
-        </section>
-
-
-        <!-- BOTTOM -->
-        <section class="bottom-section">
-
-            <div class="welcome-area">
-                <h2>Varmt välkomna till vigseln mellan</h2>
-            </div>
-
-            <div class="names-area">
-                <p>Fabian & Mathilda</p>
             </div>
 
         </section>
 
     </main>
+
 
     <script src="script.js"></script>
 
