@@ -512,11 +512,17 @@ h1, h2, h3 {
 
 .dress-code-content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: stretch;
     max-width: 1000px;
     margin: 0 auto;
-    gap: 80px;
+    gap: 60px;
+}
+
+.dress-code-divider {
+    width: 1px;
+    background: var(--blue);
+    margin: 20px 0;
 }
 
 .dress-code-column {
