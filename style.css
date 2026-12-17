@@ -554,20 +554,26 @@ h1, h2, h3 {
 
 .dress-code-column h2 {
     margin-bottom: 20px;
+   font-family: var(--font-script);
 }
 
 .dress-code-column p {
     line-height: 1.8;
+   font-family: var(--font-hand);
 }
 
 .dress-code-divider {
     width: 1px;
-    height: 150px;
+    height: 100%;
+    min-height: 100%;
     background: var(--yellow);
+    align-self: stretch;
+    margin: 20px 0;
 }
 
 .venue-address {
     margin-bottom: 25px;
+   font-family: var(--font-hand);
 }
 
 .venue-map {
