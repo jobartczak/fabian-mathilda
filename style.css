@@ -49,7 +49,6 @@
     --font-outline: "Wedding outline", sans-serif;
     --font-script: "Wedding script", cursive;
     --font-body: "Wedding regular", sans-serif;
-   --font-hand: "Wedding hand", sans-serif;
 }
 
 
@@ -321,13 +320,13 @@ h1, h2, h3 {
 }
 
 .welcome-description p {
-    font-size: 14px;
+    font-size: 20px;
     line-height: 1.8;
 }
 
 .welcome-signature {
     font-family: var(--font-script);
-    font-size: 25px !important;
+    font-size: 28px !important;
     margin-top: 25px;
 }
 
@@ -375,7 +374,7 @@ h1, h2, h3 {
 
 .timeline-heading h2 {
     font-family: var(--font-script);
-    font-size: 55px;
+    font-size: 75px;
 }
 
 .timeline {
@@ -409,21 +408,22 @@ h1, h2, h3 {
 
 .timeline-time {
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: 20px;
     letter-spacing: 1px;
     margin-bottom: 8px;
 }
 
 .timeline-title {
     font-family: var(--font-script);
-    font-size: 32px;
+    font-size: 40px;
     margin-bottom: 12px;
 }
 
 .timeline-description {
-    font-size: 14px;
+    font-size: 20px;
     max-width: 260px;
     margin: 0 auto;
+  font-family: var(--font-hand);
 }
 
 
@@ -453,13 +453,14 @@ h1, h2, h3 {
 
 .dress-code h2 {
     font-family: var(--font-script);
-    font-size: 55px;
+    font-size: 75px;
     margin: 15px 0;
 }
 
 .dress-code p {
     max-width: 400px;
-    font-size: 14px;
+    font-size: 20px;
+  font-family: var(--font-hand);
 }
 
 .dress-code-details {
@@ -500,7 +501,7 @@ h1, h2, h3 {
 
 .faq-section h2 {
     font-family: var(--font-script);
-    font-size: 55px;
+    font-size: 75px;
     margin-bottom: 40px;
     text-align: center;
 }
@@ -512,8 +513,8 @@ h1, h2, h3 {
 
 .faq-list summary {
     cursor: pointer;
-    font-family: var(--font-display);
-    font-size: 15px;
+    font-family: var(--font-hand);
+    font-size: 20px;
     list-style: none;
     position: relative;
     padding-right: 30px;
@@ -536,9 +537,10 @@ h1, h2, h3 {
 }
 
 .faq-list details p {
-    font-size: 14px;
+    font-size: 17px;
     margin-top: 15px;
-    opacity: 0.9;
+    opacity: 1;
+  font-family: var(--font-hand);
 }
 
 
@@ -576,12 +578,13 @@ h1, h2, h3 {
 
 .rsvp-content h2 {
     font-family: var(--font-script);
-    font-size: 52px;
+    font-size: 75px;
     margin-bottom: 20px;
 }
 
 .rsvp-content p {
-    font-size: 14px;
+    font-size: 20px;
+  font-family: var(--font-hand);
 }
 
 .rsvp-date {
@@ -598,7 +601,7 @@ h1, h2, h3 {
     color: var(--yellow);
     text-decoration: none;
 
-    font-family: var(--font-display);
+    font-family: var(--font-script);
     font-size: 12px;
     letter-spacing: 2px;
 
