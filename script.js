@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
         textElement.innerHTML = "";
 
         const characters = Array.from(originalText);
-        const radius = 250;
+        const radius = 350;
         const letterGap = 2;
 
         // Skapa varje bokstav separat
