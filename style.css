@@ -35,7 +35,7 @@
 :root {
     --yellow: #FFF1B9;
     --blue: #21477F;
-    --white: #FFFFFF;
+    --white: #FFFCEE;
 
     --font-display: "Wedding regular", sans-serif;
     --font-outline: "Wedding outline", sans-serif;
@@ -116,18 +116,30 @@ h1, h2, h3 {
 
 /* CURVED HEADLINE */
 
-.curved-headline {
-    display: block;
+.curved-container {
+    position: relative;
     width: 100%;
-    height: auto;
-    margin: 0 auto -65px;
-    overflow: visible;
+    max-width: 1000px;
+    height: 170px;
+    margin: 0 auto;
 }
 
-.curved-headline text {
+.curved-text {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
     font-family: var(--font-display);
-    font-size: 55px;
-    fill: var(--blue);
+    font-size: 58px;
+    font-weight: normal;
+    color: var(--blue);
+}
+
+.curved-text span {
+    position: absolute;
+    display: block;
+    white-space: pre;
+    transform-origin: center center;
 }
 
 /* NAMES */
@@ -137,14 +149,14 @@ h1, h2, h3 {
     align-items: baseline;
     justify-content: center;
     gap: 18px;
-    white-space: nowrap;
+    margin-top: -70px;
     position: relative;
     z-index: 1;
 }
 
 .hero-names {
     font-family: var(--font-script);
-    font-size: clamp(48px, 6vw, 75px);
+    font-size: clamp(20px, 6vw, 30px);
     line-height: 1;
     color: var(--blue);
 }
@@ -156,12 +168,55 @@ h1, h2, h3 {
     color: var(--blue);
 }
 
+
+/* IMAGE + SIDE INFORMATION */
+
+.hero-image-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    width: fit-content;
+    max-width: 100%;
+    margin: 25px auto 0;
+}
+
+/* DATE + LOCATION */
+
+.hero-side-info {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+
+    font-family: var(--font-outline);
+    font-size: 32px;
+    line-height: 1.25;
+    color: var(--blue);
+    white-space: nowrap;
+}
+
+/* DATE - LEFT ALIGNED */
+
+.hero-side-info:first-child {
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* LOCATION - RIGHT ALIGNED */
+
+.hero-side-info:last-child {
+    align-items: flex-end;
+    text-align: right;
+}
+
 /* CENTRAL IMAGE */
 
 .hero-main-image {
-    width: 100%;
-    max-width: 250px;
-    margin: 25px auto 0;
+    flex: 0 0 420px;
+    width: 420px;
+    max-width: 420px;
+    margin: 0;
 }
 
 .hero-main-image img {
@@ -174,15 +229,32 @@ h1, h2, h3 {
 /* RIBBON */
 
 .hero-ribbon {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 
-    font-family: var(--font-display);
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    margin: 25px auto 0;
+    padding: 14px 35px;
+    text-align: center;
 }
+
+.hero-ribbon-heading {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+}
+
+.hero-ribbon-names {
+    font-family: var(--font-script);
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--blue);
+}
+
+
 
 /* =========================================
    5. WELCOME SECTION
@@ -192,31 +264,52 @@ h1, h2, h3 {
     background: var(--blue);
     color: var(--yellow);
 
-    min-height: 390px;
-    padding: 80px 12%;
+    min-height: 420px;
+    padding: 80px 5%;
 
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr minmax(0, 650px) 1fr;
     align-items: center;
-    gap: 80px;
+    gap: 25px;
+
+    text-align: center;
 }
+
+/* TEXT */
 
 .welcome-text {
-    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
 }
 
-.welcome-text .eyebrow {
-    margin-bottom: 20px;
+.welcome-heading {
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    margin-bottom: 12px;
 }
 
-.welcome-text h2 {
+.welcome-names {
     font-family: var(--font-script);
-    font-size: 48px;
-    margin-bottom: 25px;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 30px;
+    text-align: center;
 }
 
-.welcome-text p {
+.welcome-description {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.welcome-description p {
     font-size: 14px;
+    line-height: 1.8;
 }
 
 .welcome-signature {
@@ -225,59 +318,37 @@ h1, h2, h3 {
     margin-top: 25px;
 }
 
+/* HAND ILLUSTRATIONS */
+
 .welcome-illustration {
-    min-height: 220px;
-}
-
-
-/* =========================================
-   6. VENUE SECTION
-========================================= */
-
-.venue-section {
-    background: var(--yellow);
-    padding: 100px 12%;
-}
-
-.venue-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
+    display: flex;
+    justify-content: center;
     align-items: center;
 }
 
-.venue-copy {
-    max-width: 460px;
+.welcome-illustration img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    object-fit: contain;
 }
 
-.venue-copy .eyebrow {
-    margin-bottom: 15px;
-}
 
-.venue-copy h2 {
-    font-family: var(--font-script);
-    font-size: 55px;
-    margin-bottom: 25px;
-}
-
-.venue-copy p {
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.venue-illustration {
-    min-height: 300px;
-}
 
 
 /* =========================================
    7. WEDDING TIMELINE
 ========================================= */
 
+.wedding-day-section {
+    background: var(--white);
+    padding: 100px 12%;
+}
+
 .wedding-timeline {
-    margin-top: 100px;
-    padding-top: 65px;
-    border-top: 1px solid rgba(33, 71, 127, 0.45);
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
 }
 
 .timeline-heading {
@@ -343,19 +414,22 @@ h1, h2, h3 {
 }
 
 
+
 /* =========================================
-   8. DRESS CODE & FAQ
+   8. DRESS CODE
 ========================================= */
 
-.details-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--yellow);
+.dress-code-section {
+    background: var(--blue);
+    color: var(--yellow);
+    padding: 90px 25px;
 }
 
 .dress-code {
-    min-height: 430px;
-    padding: 75px 12%;
+    max-width: 650px;
+    margin: 0 auto;
+    min-height: 350px;
+    padding: 30px 20px;
 
     display: flex;
     flex-direction: column;
@@ -366,13 +440,13 @@ h1, h2, h3 {
 
 .dress-code h2 {
     font-family: var(--font-script);
-    font-size: 45px;
+    font-size: 55px;
     margin: 15px 0;
 }
 
 .dress-code p {
-    max-width: 340px;
-    font-size: 13px;
+    max-width: 400px;
+    font-size: 14px;
 }
 
 .dress-code-details {
@@ -390,34 +464,46 @@ h1, h2, h3 {
     margin: 15px 0;
 }
 
+
+/* =========================================
+   9. FAQ
+========================================= */
+
 .faq-section {
-    background: var(--blue);
-    color: var(--yellow);
-    padding: 75px 12%;
+    background: var(--yellow);
+    color: var(--blue);
+    padding: 90px 25px;
+}
+
+.faq-content {
+    max-width: 750px;
+    margin: 0 auto;
 }
 
 .faq-section .eyebrow {
     margin-bottom: 10px;
+    text-align: center;
 }
 
 .faq-section h2 {
     font-family: var(--font-script);
-    font-size: 45px;
-    margin-bottom: 30px;
+    font-size: 55px;
+    margin-bottom: 40px;
+    text-align: center;
 }
 
 .faq-list details {
-    border-bottom: 1px solid rgba(255, 241, 185, 0.4);
-    padding: 18px 0;
+    border-bottom: 1px solid rgba(24, 67, 132, 1);
+    padding: 20px 0;
 }
 
 .faq-list summary {
     cursor: pointer;
     font-family: var(--font-display);
-    font-size: 14px;
+    font-size: 15px;
     list-style: none;
     position: relative;
-    padding-right: 25px;
+    padding-right: 30px;
 }
 
 .faq-list summary::-webkit-details-marker {
@@ -437,14 +523,14 @@ h1, h2, h3 {
 }
 
 .faq-list details p {
-    font-size: 13px;
+    font-size: 14px;
     margin-top: 15px;
     opacity: 0.9;
 }
 
 
 /* =========================================
-   9. RSVP SECTION
+   10. RSVP SECTION
 ========================================= */
 
 .rsvp-section {
