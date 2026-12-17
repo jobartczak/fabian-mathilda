@@ -259,21 +259,40 @@ a {
    9. WHITE SECTION
 ========================================= */
 
-/* =========================================
-   9. WHITE SECTION
-========================================= */
-
 .white-section {
     width: 100%;
-    min-height: 650px;
+    min-height: 750px;
     background-color: var(--white);
     color: var(--blue);
 
-    display: grid;
-    grid-template-columns: 1fr 1px 1fr;
-
     padding: 90px 8%;
+}
+
+/* HEADING */
+
+.wedding-day-heading {
+    width: 100%;
+
+    font-family: var(--font-script);
+    font-size: 58px;
+    font-weight: 400;
+
+    text-align: center;
+    color: var(--blue);
+
+    margin-bottom: 65px;
+}
+
+/* TWO-COLUMN LAYOUT */
+
+.info-layout {
+    width: 100%;
+    display: grid;
+
+    grid-template-columns: 1fr 2px 1fr;
     gap: 65px;
+
+    align-items: stretch;
 }
 
 /* COLUMNS */
@@ -282,7 +301,7 @@ a {
     width: 100%;
 }
 
-/* LEFT COLUMN: ILLUSTRATIONS */
+/* LEFT COLUMN */
 
 .illustration-column {
     display: flex;
@@ -294,12 +313,11 @@ a {
 /* CENTER DIVIDER */
 
 .info-divider {
-    width: 1px;
-    height: 100%;
+    width: 2px;
     min-height: 450px;
+    height: 100%;
 
     background-color: var(--blue);
-    opacity: 0.45;
 
     position: relative;
 }
@@ -311,12 +329,11 @@ a {
     left: 50%;
     transform: translateX(-50%);
 
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
 
     background-color: var(--blue);
-    opacity: 1;
 }
 
 .dot-first {
@@ -327,27 +344,14 @@ a {
     top: 58%;
 }
 
-/* RIGHT COLUMN: WEDDING DAY */
+/* RIGHT COLUMN */
 
 .schedule-column {
-    padding: 20px 0;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-}
 
-/* HEADING */
-
-.schedule-column h2 {
-    width: 100%;
-
-    font-family: var(--font-script);
-    font-size: 42px;
-    font-weight: 400;
-
-    text-align: center;
-    margin-bottom: 45px;
+    padding: 20px 0;
 }
 
 /* SCHEDULE ITEMS */
@@ -359,11 +363,11 @@ a {
     flex-direction: column;
     align-items: center;
 
-    gap: 8px;
-    margin-bottom: 30px;
+    gap: 12px;
+    margin-bottom: 45px;
 
     font-family: var(--font-script);
-    font-size: 27px;
+    font-size: 34px;
     line-height: 1.5;
 
     text-align: center;
@@ -372,9 +376,65 @@ a {
 .schedule-time,
 .schedule-description {
     font-family: var(--font-script);
+    font-size: 34px;
     font-weight: 400;
+    color: var(--blue);
 }
 
+/* =========================================
+   10. MOBILE VERSION
+========================================= */
+
+@media (max-width: 650px) {
+
+    .white-section {
+        padding: 60px 25px;
+    }
+
+    .wedding-day-heading {
+        font-size: 44px;
+        margin-bottom: 40px;
+    }
+
+    .info-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .info-divider {
+        width: 100%;
+        height: 2px;
+        min-height: 0;
+    }
+
+    .timeline-dot {
+        top: 50%;
+        width: 14px;
+        height: 14px;
+    }
+
+    .dot-first {
+        left: 35%;
+    }
+
+    .dot-second {
+        left: 65%;
+    }
+
+    .schedule-column {
+        padding: 10px 0;
+    }
+
+    .schedule-item {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    .schedule-time,
+    .schedule-description {
+        font-size: 28px;
+    }
+}
 /* =========================================
    10. MOBILE VERSION
 ========================================= */
