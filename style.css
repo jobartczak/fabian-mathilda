@@ -424,6 +424,7 @@ h1, h2, h3 {
     color: var(--blue);
 
     padding: 110px 12%;
+   margin-top: 50px;
 }
 
 /* DECORATIVE SVG FRAME */
