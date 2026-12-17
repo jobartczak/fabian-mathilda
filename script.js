@@ -65,67 +65,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
-function initMap() {
+/* =========================================
+   WEDDING MAP
+========================================= */
 
-    const map = new google.maps.Map(
-        document.getElementById("wedding-map"),
-        {
-            center: {
-                lat: 55.786028,
-                lng: 13.244778
-            },
+const map = L.map('wedding-map', {
+    scrollWheelZoom: false
+}).setView([55.784, 13.285], 14);
 
-            zoom: 14,
+// Kartans utseende
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 20
+}).addTo(map);
 
-            styles: [
-                {
-                    elementType: "geometry",
-                    stylers: [{ color: "#f5f5f5" }]
-                },
-                {
-                    elementType: "labels.text.fill",
-                    stylers: [{ color: "#333333" }]
-                },
-                {
-                    elementType: "labels.text.stroke",
-                    stylers: [{ color: "#ffffff" }]
-                },
-                {
-                    featureType: "road",
-                    elementType: "geometry",
-                    stylers: [{ color: "#ffffff" }]
-                },
-                {
-                    featureType: "road",
-                    elementType: "geometry.stroke",
-                    stylers: [{ color: "#d0d0d0" }]
-                },
-                {
-                    featureType: "water",
-                    elementType: "geometry",
-                    stylers: [{ color: "#e5e5e5" }]
-                },
-                {
-                    featureType: "poi",
-                    elementType: "all",
-                    stylers: [{ visibility: "off" }]
-                }
-            ],
+// Anpassad svart markör
+const weddingIcon = L.divIcon({
+    className: 'wedding-marker',
+    html: '<span></span>',
+    iconSize: [16, 16],
+    iconAnchor: [8, 8]
+});
 
-            mapTypeControl: false,
-            streetViewControl: false,
-            fullscreenControl: false
-        }
-    );
+// Örtofta kyrka
+L.marker([55.784, 13.285], {
+    icon: weddingIcon
+})
+.addTo(map)
+.bindPopup('<strong>Örtofta kyrka</strong><br>Vigsel kl. 14.00');
 
-    // Vigsel
-    new google.maps.Marker({
-        position: {
-            lat: 55.784,
-            lng: 13.285
-        },
-        map: map,
-        title: "Örtofta kyrka"
-    });
-
-}
+// Örtofta slott
+L.marker([55.785, 13.287], {
+    icon: weddingIcon
+})
+.addTo(map)
+.bindPopup('<strong>Örtofta slott</strong><br>Middag och fest');
