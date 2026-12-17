@@ -27,6 +27,14 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Wedding hand";
+    src: url("fonts/MoreSugar-Thin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 
 /* =========================================
    2. DESIGN VARIABLES
@@ -175,7 +183,7 @@ h1, h2, h3 {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 25px;
+    gap: 0px;
 
     width: fit-content;
     max-width: 100%;
@@ -190,7 +198,7 @@ h1, h2, h3 {
     flex-direction: column;
 
     font-family: var(--font-outline);
-    font-size: 32px;
+    font-size: 35px;
     line-height: 1.25;
     color: var(--blue);
     white-space: nowrap;
@@ -201,6 +209,7 @@ h1, h2, h3 {
 .hero-side-info:first-child {
     align-items: flex-start;
     text-align: left;
+  transform: translateX(20px);
 }
 
 /* LOCATION - RIGHT ALIGNED */
@@ -208,6 +217,7 @@ h1, h2, h3 {
 .hero-side-info:last-child {
     align-items: flex-end;
     text-align: right;
+  transform: translateX(-20px);
 }
 
 /* CENTRAL IMAGE */
@@ -221,9 +231,10 @@ h1, h2, h3 {
 
 .hero-main-image img {
     display: block;
-    width: 100%;
+    width: 60%;
     height: auto;
     object-fit: contain;
+    margin: 0 auto;
 }
 
 /* RIBBON */
@@ -305,6 +316,7 @@ h1, h2, h3 {
     width: 100%;
     margin: 0 auto;
     text-align: center;
+  font-family: var(--font-hand);
 }
 
 .welcome-description p {
