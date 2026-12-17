@@ -35,7 +35,6 @@
 :root {
     --yellow: #FFF1B9;
     --blue: #21477F;
-    --soft-yellow: #F8E8A6;
     --white: #FFFFFF;
 
     --font-display: "Wedding regular", sans-serif;
@@ -46,7 +45,7 @@
 
 
 /* =========================================
-   3. RESET
+   3. RESET & BASE
 ========================================= */
 
 * {
@@ -66,484 +65,576 @@ body {
     font-family: var(--font-body);
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-
-/* =========================================
-   4. NAVIGATION
-========================================= */
-
-.navigation {
-    width: 100%;
-    height: 85px;
-    padding: 0 6%;
-
-    display: flex !important;
-    flex-direction: row;
-    justify-content: space-between !important;
-    align-items: center !important;
-
-    background-color: var(--yellow);
-    color: var(--blue);
-
-    position: relative;
-    z-index: 10;
-}
-
-/* F & M */
-
-.nav-logo {
-    font-family: "Wedding script" !important;
-    font-size: 30px;
-    font-weight: 400;
-    color: var(--blue);
-
-    white-space: nowrap;
-}
-
-/* Navigation links */
-
-.navigation .nav-links {
-    display: flex !important;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end !important;
-
-    gap: 38px;
-    margin-left: auto;
-}
-
-.navigation .nav-links a {
-    font-family: "Wedding script" !important;
-    font-size: 27px;
-    font-weight: 400;
-    color: var(--blue) !important;
-
-    display: inline-block;
-    white-space: nowrap;
-
-    transition: opacity 0.3s ease;
-}
-
-.navigation .nav-links a:hover {
-    opacity: 0.55;
-}
-
-
-/* =========================================
-   5. YELLOW SECTION
-========================================= */
-
-.yellow-section {
-    width: 100%;
-    background-color: var(--yellow);
-
-    padding: 0 55px 65px;
-}
-
-
-/* =========================================
-   6. CURVED HEADLINE
-========================================= */
-
-.top-section {
-    width: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 65px 0 10px;
-}
-
-.headline-area {
-    width: 100%;
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.curved-headline {
+img {
     display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
+    max-width: 100%;
 }
 
-.curved-headline text {
-    font-family: "Wedding regular", sans-serif;
-    font-size: 80px;
-    fill: var(--blue);
+p {
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-weight: 400;
+}
+
+.eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.6;
 }
 
 
 /* =========================================
-   7. CENTRAL COMPOSITION
+   4. HERO
 ========================================= */
 
-.composition {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-
-    display: grid;
-
-    grid-template-columns: 1fr 2.2fr 1fr;
-    grid-template-areas: "left illustration right";
-
-    align-items: center;
-    gap: 20px;
-
-    min-height: 480px;
-}
-
-.side-left {
-    grid-area: left;
-}
-
-.illustration-area {
-    grid-area: illustration;
-
-    min-height: 430px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.side-right {
-    grid-area: right;
-}
-
-.side-content {
-    width: 100%;
-    text-align: center;
-}
-
-
-/* =========================================
-   8. NAMES
-========================================= */
-
-.bottom-section {
-    width: 100%;
-    text-align: center;
-    padding-top: 20px;
-}
-
-.names-area {
-    width: 100%;
-
-    font-family: "Wedding script" !important;
-    font-size: clamp(32px, 4vw, 55px);
-    font-weight: 400;
-    line-height: 1.3;
-
-    color: var(--blue);
-}
-
-.welcome-text {
-    font-family: "Wedding regular", sans-serif;
-    font-size: 40px;
-    font-weight: 400;
-    line-height: 1.4;
-    color: var(--blue);
-    text-align: center;
-    margin-bottom: 8px;
-}
-
-
-/* =========================================
-   9. WHITE SECTION
-========================================= */
-
-.white-section {
-    width: 100%;
-    min-height: 750px;
-    background-color: var(--white);
-    color: var(--blue);
-
-    padding: 90px 8%;
-}
-
-/* HEADING */
-
-.wedding-day-heading {
-    width: 100%;
-
-    font-family: var(--font-script);
-    font-size: 58px;
-    font-weight: 400;
-
-    text-align: center;
-    color: var(--blue);
-
-    margin-bottom: 65px;
-}
-
-/* TWO-COLUMN LAYOUT */
-
-.info-layout {
-    width: 100%;
-    display: grid;
-
-    grid-template-columns: 1fr 2px 1fr;
-    gap: 65px;
-
-    align-items: stretch;
-}
-
-/* COLUMNS */
-
-.info-column {
-    width: 100%;
-}
-
-/* LEFT COLUMN */
-
-.illustration-column {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-/* CENTER DIVIDER */
-
-.info-divider {
-    width: 2px;
-    min-height: 450px;
-    height: 100%;
-
-    background-color: var(--blue);
-
+.hero {
     position: relative;
+    min-height: 580px;
+    width: 100%;
+
+    background: var(--yellow);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 80px 25px;
+    overflow: hidden;
 }
 
-/* TIMELINE DOTS */
+.hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
 
-.timeline-dot {
+.hero-names {
+    font-family: var(--font-script);
+    font-size: clamp(65px, 9vw, 105px);
+    line-height: 0.9;
+    color: var(--blue);
+}
+
+.hero-ampersand {
+    font-family: var(--font-script);
+    font-size: 55px;
+    line-height: 1.1;
+}
+
+.hero h1 {
+    font-family: var(--font-script);
+    font-size: clamp(30px, 4vw, 43px);
+    margin-top: 25px;
+}
+
+.hero-ribbon {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 12px 35px;
+
+    border: 1px solid var(--blue);
+
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero-art {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-
-    background-color: var(--blue);
+    width: 190px;
+    height: 190px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
 }
 
-.dot-first {
+.hero-art-left {
+    left: 8%;
     top: 28%;
 }
 
-.dot-second {
-    top: 58%;
+.hero-art-right {
+    right: 8%;
+    top: 20%;
 }
 
-/* RIGHT COLUMN */
 
-.schedule-column {
-    display: flex;
-    flex-direction: column;
+/* =========================================
+   5. WELCOME SECTION
+========================================= */
+
+.welcome-section {
+    background: var(--blue);
+    color: var(--yellow);
+
+    min-height: 390px;
+    padding: 80px 12%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-
-    padding: 20px 0;
+    gap: 80px;
 }
 
-/* SCHEDULE ITEMS */
+.welcome-text {
+    max-width: 480px;
+}
 
-.schedule-item {
-    width: 100%;
+.welcome-text .eyebrow {
+    margin-bottom: 20px;
+}
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    gap: 12px;
-    margin-bottom: 45px;
-
+.welcome-text h2 {
     font-family: var(--font-script);
-    font-size: 34px;
-    line-height: 1.5;
+    font-size: 48px;
+    margin-bottom: 25px;
+}
 
+.welcome-text p {
+    font-size: 14px;
+}
+
+.welcome-signature {
+    font-family: var(--font-script);
+    font-size: 25px !important;
+    margin-top: 25px;
+}
+
+.welcome-illustration {
+    min-height: 220px;
+}
+
+
+/* =========================================
+   6. VENUE SECTION
+========================================= */
+
+.venue-section {
+    background: var(--yellow);
+    padding: 100px 12%;
+}
+
+.venue-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.venue-copy {
+    max-width: 460px;
+}
+
+.venue-copy .eyebrow {
+    margin-bottom: 15px;
+}
+
+.venue-copy h2 {
+    font-family: var(--font-script);
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.venue-copy p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.venue-illustration {
+    min-height: 300px;
+}
+
+
+/* =========================================
+   7. WEDDING TIMELINE
+========================================= */
+
+.wedding-timeline {
+    margin-top: 100px;
+    padding-top: 65px;
+    border-top: 1px solid rgba(33, 71, 127, 0.45);
+}
+
+.timeline-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.timeline-heading .eyebrow {
+    margin-bottom: 10px;
+}
+
+.timeline-heading h2 {
+    font-family: var(--font-script);
+    font-size: 55px;
+}
+
+.timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 850px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--blue);
+    opacity: 0.5;
+}
+
+.timeline-item {
+    text-align: center;
+    padding: 0 45px;
+}
+
+.timeline-art {
+    height: 85px;
+    margin-bottom: 20px;
+}
+
+.timeline-time {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.timeline-title {
+    font-family: var(--font-script);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.timeline-description {
+    font-size: 14px;
+    max-width: 260px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   8. DRESS CODE & FAQ
+========================================= */
+
+.details-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--yellow);
+}
+
+.dress-code {
+    min-height: 430px;
+    padding: 75px 12%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
-.schedule-time,
-.schedule-description {
+.dress-code h2 {
     font-family: var(--font-script);
-    font-size: 34px;
-    font-weight: 400;
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+.dress-code p {
+    max-width: 340px;
+    font-size: 13px;
+}
+
+.dress-code-details {
+    font-family: var(--font-script);
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+.decorative-line {
+    width: 100%;
+    max-width: 220px;
+    height: 1px;
+    background: var(--blue);
+    opacity: 0.5;
+    margin: 15px 0;
+}
+
+.faq-section {
+    background: var(--blue);
+    color: var(--yellow);
+    padding: 75px 12%;
+}
+
+.faq-section .eyebrow {
+    margin-bottom: 10px;
+}
+
+.faq-section h2 {
+    font-family: var(--font-script);
+    font-size: 45px;
+    margin-bottom: 30px;
+}
+
+.faq-list details {
+    border-bottom: 1px solid rgba(255, 241, 185, 0.4);
+    padding: 18px 0;
+}
+
+.faq-list summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 14px;
+    list-style: none;
+    position: relative;
+    padding-right: 25px;
+}
+
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-list summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 20px;
+}
+
+.faq-list details[open] summary::after {
+    content: "−";
+}
+
+.faq-list details p {
+    font-size: 13px;
+    margin-top: 15px;
+    opacity: 0.9;
+}
+
+
+/* =========================================
+   9. RSVP SECTION
+========================================= */
+
+.rsvp-section {
+    min-height: 470px;
+    padding: 90px 25px;
+
+    background: var(--blue);
+    color: var(--yellow);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.rsvp-illustration {
+    width: 130px;
+    height: 90px;
+    margin-bottom: 20px;
+}
+
+.rsvp-content {
+    max-width: 550px;
+}
+
+.rsvp-content .eyebrow {
+    margin-bottom: 15px;
+}
+
+.rsvp-content h2 {
+    font-family: var(--font-script);
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.rsvp-content p {
+    font-size: 14px;
+}
+
+.rsvp-date {
+    margin-top: 20px;
+}
+
+.rsvp-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 35px;
+
+    border: 1px solid var(--yellow);
+
+    color: var(--yellow);
+    text-decoration: none;
+
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.rsvp-button:hover {
+    background: var(--yellow);
     color: var(--blue);
 }
 
+
 /* =========================================
-   10. MOBILE VERSION
+   10. FOOTER
 ========================================= */
 
-@media (max-width: 650px) {
+.footer {
+    min-height: 350px;
+    padding: 65px 25px;
 
-    .white-section {
-        padding: 60px 25px;
-    }
+    background: var(--yellow);
+    color: var(--blue);
 
-    .wedding-day-heading {
-        font-size: 44px;
-        margin-bottom: 40px;
-    }
-
-    .info-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .info-divider {
-        width: 100%;
-        height: 2px;
-        min-height: 0;
-    }
-
-    .timeline-dot {
-        top: 50%;
-        width: 14px;
-        height: 14px;
-    }
-
-    .dot-first {
-        left: 35%;
-    }
-
-    .dot-second {
-        left: 65%;
-    }
-
-    .schedule-column {
-        padding: 10px 0;
-    }
-
-    .schedule-item {
-        font-size: 28px;
-        margin-bottom: 30px;
-    }
-
-    .schedule-time,
-    .schedule-description {
-        font-size: 28px;
-    }
-}
-/* =========================================
-   10. MOBILE VERSION
-========================================= */
-
-@media (max-width: 650px) {
-
-    .white-section {
-        grid-template-columns: 1fr;
-        gap: 35px;
-        padding: 60px 25px;
-    }
-
-    .info-divider {
-        width: 100%;
-        height: 1px;
-        min-height: 0;
-    }
-
-    .timeline-dot {
-        top: 50%;
-    }
-
-    .dot-first {
-        left: 35%;
-    }
-
-    .dot-second {
-        left: 65%;
-    }
-
-    .schedule-column {
-        padding: 10px 0;
-    }
-
-    .schedule-column h2 {
-        font-size: 36px;
-        margin-bottom: 30px;
-    }
-
-    .schedule-item {
-        font-size: 24px;
-    }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
+.footer-illustration {
+    width: 110px;
+    height: 90px;
+    margin-bottom: 20px;
+}
+
+.footer h2 {
+    font-family: var(--font-script);
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.footer-date {
+    font-family: var(--font-script);
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+
 /* =========================================
-   10. RESPONSIVE DESIGN
+   11. RESPONSIVE DESIGN
 ========================================= */
 
-@media (max-width: 650px) {
+@media (max-width: 700px) {
 
-    .navigation {
-        height: 70px;
-        padding: 0 22px;
+    .hero {
+        min-height: 500px;
+        padding: 65px 20px;
     }
 
-    .nav-logo {
-        font-size: 25px;
+    .hero-names {
+        font-size: 68px;
     }
 
-    .navigation .nav-links {
-        gap: 22px;
+    .hero-ampersand {
+        font-size: 42px;
     }
 
-    .navigation .nav-links a {
-        font-size: 23px;
+    .hero-art {
+        width: 100px;
+        height: 100px;
     }
 
-    .yellow-section {
-        padding: 0 22px 45px;
+    .hero-art-left {
+        left: 2%;
+        top: 10%;
     }
 
-    .top-section {
-        padding: 25px 0 5px;
+    .hero-art-right {
+        right: 2%;
+        top: 65%;
     }
 
-    .curved-headline text {
-        font-size: 48px;
+    .welcome-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 65px 10%;
     }
 
-    .composition {
-        grid-template-columns: 1fr 1fr;
-
-        grid-template-areas:
-            "illustration illustration"
-            "left right";
-
-        gap: 10px;
-        min-height: auto;
+    .welcome-illustration {
+        min-height: 130px;
     }
 
-    .illustration-area {
-        min-height: 320px;
+    .venue-section {
+        padding: 70px 8%;
     }
 
-    .bottom-section {
-        padding-top: 25px;
+    .venue-intro {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .names-area {
-        font-size: clamp(27px, 7vw, 40px);
+    .venue-illustration {
+        min-height: 190px;
     }
 
-    .white-section {
-        min-height: 650px;
+    .wedding-timeline {
+        margin-top: 65px;
+        padding-top: 45px;
+    }
+
+    .timeline-heading {
+        margin-bottom: 45px;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .timeline-item {
+        padding: 0 15px;
+    }
+
+    .details-section {
+        grid-template-columns: 1fr;
+    }
+
+    .dress-code {
+        min-height: 350px;
+        padding: 60px 10%;
+    }
+
+    .faq-section {
+        padding: 60px 10%;
+    }
+
+    .rsvp-section {
+        min-height: 400px;
         padding: 65px 25px;
     }
 
-    .rsvp-content {
-        margin-top: 60px;
+    .rsvp-content h2 {
+        font-size: 42px;
     }
 
+    .footer {
+        min-height: 300px;
+    }
+
+    .footer h2 {
+        font-size: 34px;
+    }
 }
