@@ -91,48 +91,37 @@ h1, h2, h3 {
    4. HERO
 ========================================= */
 
+/* =========================================
+   HERO SECTION
+========================================= */
+
 .hero {
     position: relative;
-    min-height: 580px;
+    min-height: 700px;
     width: 100%;
-
     background: var(--yellow);
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 80px 25px;
-    overflow: hidden;
+    padding: 75px 25px;
 }
 
 .hero-content {
+    width: 100%;
+    max-width: 850px;
     text-align: center;
-    position: relative;
-    z-index: 2;
 }
 
-.hero-names {
-    font-family: var(--font-script);
-    font-size: clamp(65px, 9vw, 105px);
-    line-height: 0.9;
-    color: var(--blue);
-}
-
-.hero-ampersand {
-    font-family: var(--font-script);
-    font-size: 55px;
-    line-height: 1.1;
-}
-
-/* CURVED HERO HEADLINE */
+/* CURVED HEADLINE */
 
 .curved-headline {
     display: block;
     width: 100%;
     max-width: 600px;
     height: auto;
-    margin: 25px auto 0;
+    margin: 0 auto 5px;
     overflow: visible;
 }
 
@@ -142,11 +131,51 @@ h1, h2, h3 {
     fill: var(--blue);
 }
 
+/* NAMES */
+
+.hero-names-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 18px;
+    white-space: nowrap;
+}
+
+.hero-names {
+    font-family: var(--font-script);
+    font-size: clamp(55px, 7vw, 90px);
+    line-height: 1;
+    color: var(--blue);
+}
+
+.hero-ampersand {
+    font-family: var(--font-script);
+    font-size: 45px;
+    line-height: 1;
+    color: var(--blue);
+}
+
+/* CENTRAL IMAGE */
+
+.hero-main-image {
+    width: 100%;
+    max-width: 420px;
+    margin: 25px auto 0;
+}
+
+.hero-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* RIBBON */
+
 .hero-ribbon {
     display: inline-block;
-    margin-top: 35px;
+    margin-top: 25px;
     padding: 12px 35px;
-
     border: 1px solid var(--blue);
 
     font-family: var(--font-display);
@@ -154,26 +183,6 @@ h1, h2, h3 {
     letter-spacing: 1px;
     text-transform: uppercase;
 }
-
-.hero-art {
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-}
-
-.hero-art-left {
-    left: 8%;
-    top: 28%;
-}
-
-.hero-art-right {
-    right: 8%;
-    top: 20%;
-}
-
 
 /* =========================================
    5. WELCOME SECTION
