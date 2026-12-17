@@ -341,9 +341,6 @@ h1, h2, h3 {
     text-align: center;
 }
 
-
-/* TEXT */
-
 .welcome-text {
     width: 100%;
     margin: 0 auto;
@@ -424,10 +421,8 @@ h1, h2, h3 {
     color: var(--blue);
 
     padding: 110px 12%;
-   margin-top: 50px;
+    margin-top: 50px;
 }
-
-/* DECORATIVE SVG FRAME */
 
 .wedding-frame {
     position: absolute;
@@ -467,8 +462,6 @@ h1, h2, h3 {
     margin: 0 auto;
     position: relative;
 }
-
-/* Den tidigare vertikala tidslinjen är borttagen */
 
 .timeline-item {
     text-align: center;
@@ -548,23 +541,43 @@ h1, h2, h3 {
     font-family: var(--font-hand);
 }
 
+
+/* =========================================
+   9. WEDDING MAP
+========================================= */
+
 .venue-map {
     width: 100%;
     max-width: 420px;
-    margin: 0 auto;
+    margin: 30px auto 0;
     overflow: hidden;
 }
 
-.venue-map iframe {
-    display: block;
+#wedding-map {
     width: 100%;
-    height: 250px;
-    border: 0;
+    height: 350px;
+    min-height: 350px;
+    z-index: 1;
+}
+
+.wedding-marker {
+    background: transparent;
+    border: none;
+}
+
+.wedding-marker span {
+    display: block;
+    width: 14px;
+    height: 14px;
+    background: #1B2D44;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
 }
 
 
 /* =========================================
-   9. FAQ
+   10. FAQ
 ========================================= */
 
 .faq-section {
@@ -628,7 +641,7 @@ h1, h2, h3 {
 
 
 /* =========================================
-   10. RSVP SECTION
+   11. RSVP SECTION
 ========================================= */
 
 .rsvp-section {
@@ -706,7 +719,7 @@ h1, h2, h3 {
 
 
 /* =========================================
-   11. FOOTER
+   12. FOOTER
 ========================================= */
 
 .footer {
@@ -743,7 +756,7 @@ h1, h2, h3 {
 
 
 /* =========================================
-   12. RESPONSIVE DESIGN
+   13. RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 700px) {
@@ -862,8 +875,9 @@ h1, h2, h3 {
         font-size: 52px;
     }
 
-    .venue-map iframe {
-        height: 230px;
+    #wedding-map {
+        height: 280px;
+        min-height: 280px;
     }
 
 
@@ -904,36 +918,5 @@ h1, h2, h3 {
     .footer h2 {
         font-size: 34px;
     }
-
-/* =========================================
-   WEDDING MAP
-========================================= */
-
-.venue-map {
-    width: 100%;
-    margin-top: 30px;
-    overflow: hidden;
-}
-
-#wedding-map {
-    width: 100%;
-    height: 350px;
-    z-index: 1;
-}
-
-   .wedding-marker {
-    background: transparent;
-    border: none;
-}
-
-.wedding-marker span {
-    display: block;
-    width: 14px;
-    height: 14px;
-    background: #1B2D44;
-    border: 2px solid #ffffff;
-    border-radius: 50%;
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
-}
 
 }
