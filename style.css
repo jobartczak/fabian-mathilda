@@ -174,7 +174,7 @@ a {
 
 .curved-headline text {
     font-family: "Wedding regular", sans-serif;
-    font-size: 48px;
+    font-size: 80px;
     fill: var(--blue);
 }
 
@@ -246,7 +246,7 @@ a {
 
 .welcome-text {
     font-family: "Wedding regular", sans-serif;
-    font-size: 24px;
+    font-size: 40px;
     font-weight: 400;
     line-height: 1.4;
     color: var(--blue);
