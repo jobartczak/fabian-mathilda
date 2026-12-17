@@ -103,8 +103,8 @@ h1, h2, h3 {
 .main-nav {
     width: 100%;
     padding: 25px 6%;
-    background: transparent;
-    color: var(--blue);
+    background: var(--blue);
+    color: var(--yellow);
     position: relative;
     z-index: 10;
 }
