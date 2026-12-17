@@ -118,10 +118,16 @@ h1, h2, h3 {
     margin: 0 auto;
 }
 
-.nav-initials {
-    font-family: var(--font-script);
+.nav-initial {
     font-size: 32px;
-    color: var(--yellow);
+   color: var(--yellow);
+   font-family: var(--font-script);
+}
+
+.nav-ampersand {
+    font-size: 20px;
+   color: var(--yellow);
+   font-family: var(--font-script);
 }
 
 .nav-links {
