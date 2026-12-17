@@ -14,7 +14,7 @@ html {
 }
 
 body {
-    background-color: #FFF1B9;
+    background-color: #FFF1B9!important;
     color: #333333;
     font-family: Georgia, serif;
 }
