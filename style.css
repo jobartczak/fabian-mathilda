@@ -224,7 +224,7 @@ h1, h2, h3 {
 
 .hero-ampersand {
     font-family: var(--font-script);
-    font-size: 20px;
+    font-size: 35px;
     line-height: 1;
     color: var(--blue);
 }
@@ -251,7 +251,7 @@ h1, h2, h3 {
     flex-direction: column;
 
     font-family: var(--font-outline);
-    font-size: 35px;
+    font-size: 50px;
     line-height: 1.25;
     color: var(--blue);
     white-space: nowrap;
@@ -262,7 +262,7 @@ h1, h2, h3 {
 .hero-side-info:first-child {
     align-items: flex-start;
     text-align: left;
-  transform: translateX(20px);
+  transform: translateX(0px);
 }
 
 /* LOCATION - RIGHT ALIGNED */
@@ -270,7 +270,7 @@ h1, h2, h3 {
 .hero-side-info:last-child {
     align-items: flex-end;
     text-align: right;
-  transform: translateX(-20px);
+  transform: translateX(0px);
 }
 
 /* CENTRAL IMAGE */
