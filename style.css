@@ -120,13 +120,13 @@ h1, h2, h3 {
     display: block;
     width: 100%;
     height: auto;
-    margin: 0 auto -35px;
+    margin: 0 auto -65px;
     overflow: visible;
 }
 
 .curved-headline text {
     font-family: var(--font-display);
-    font-size: 43px;
+    font-size: 55px;
     fill: var(--blue);
 }
 
@@ -144,14 +144,14 @@ h1, h2, h3 {
 
 .hero-names {
     font-family: var(--font-script);
-    font-size: clamp(55px, 7vw, 90px);
+    font-size: clamp(48px, 6vw, 75px);
     line-height: 1;
     color: var(--blue);
 }
 
 .hero-ampersand {
     font-family: var(--font-script);
-    font-size: 45px;
+    font-size: 38px;
     line-height: 1;
     color: var(--blue);
 }
