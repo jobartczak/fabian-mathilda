@@ -624,13 +624,13 @@ h1, h2, h3 {
 }
 
 .rsvp-illustration {
-    width: 130px;
-    height: 90px;
+    width: 0px;
+    height: 0px;
     margin-bottom: 20px;
 }
 
 .rsvp-content {
-    max-width: 550px;
+    max-width: 90%;
 }
 
 .rsvp-content .eyebrow {
