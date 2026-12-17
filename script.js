@@ -94,12 +94,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }).setView([55.784, 13.285], 14);
 
 
-// Svartvit kartdesign
+   // Svartvit kartdesign
 L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?api_key=cb1_5ry2_1_909df3e9fd824101ad318885",
+    "https://basemaps.cartocdn.com/rastertiles/light_nolabels/{z}/{x}/{y}.png?key=cb1_5ry2_1_909df3e9fd824101ad318885",
     {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: "abcd",
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
         maxZoom: 20
     }
 ).addTo(map);
