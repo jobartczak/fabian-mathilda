@@ -64,3 +64,68 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("resize", createCurvedText);
 
 });
+
+function initMap() {
+
+    const map = new google.maps.Map(
+        document.getElementById("wedding-map"),
+        {
+            center: {
+                lat: 55.786028,
+                lng: 13.244778
+            },
+
+            zoom: 14,
+
+            styles: [
+                {
+                    elementType: "geometry",
+                    stylers: [{ color: "#f5f5f5" }]
+                },
+                {
+                    elementType: "labels.text.fill",
+                    stylers: [{ color: "#333333" }]
+                },
+                {
+                    elementType: "labels.text.stroke",
+                    stylers: [{ color: "#ffffff" }]
+                },
+                {
+                    featureType: "road",
+                    elementType: "geometry",
+                    stylers: [{ color: "#ffffff" }]
+                },
+                {
+                    featureType: "road",
+                    elementType: "geometry.stroke",
+                    stylers: [{ color: "#d0d0d0" }]
+                },
+                {
+                    featureType: "water",
+                    elementType: "geometry",
+                    stylers: [{ color: "#e5e5e5" }]
+                },
+                {
+                    featureType: "poi",
+                    elementType: "all",
+                    stylers: [{ visibility: "off" }]
+                }
+            ],
+
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false
+        }
+    );
+
+    // Vigsel
+    new google.maps.Marker({
+        position: {
+            lat: 55.784,
+            lng: 13.285
+        },
+        map: map,
+        title: "Örtofta kyrka"
+    });
+
+}
