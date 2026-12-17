@@ -1,7 +1,7 @@
 
-/* =================================
+/* =========================================
    CUSTOM FONTS
-================================= */
+========================================= */
 
 @font-face {
     font-family: "Wedding regular";
@@ -28,9 +28,9 @@
 }
 
 
-/* =================================
+/* =========================================
    DESIGN VARIABLES
-================================= */
+========================================= */
 
 :root {
     --yellow: #FFF1B9;
@@ -39,14 +39,15 @@
     --white: #FFFFFF;
 
     --font-display: "Wedding regular", sans-serif;
-    --font-script: "Wedding outline", cursive;
-    --font-body: "Wedding script", sans-serif;
+    --font-outline: "Wedding outline", sans-serif;
+    --font-script: "Wedding script", cursive;
+    --font-body: "Wedding regular", sans-serif;
 }
 
 
-/* =================================
-   RESET
-================================= */
+/* =========================================
+   RESET & GLOBAL STYLES
+========================================= */
 
 * {
     margin: 0;
@@ -62,12 +63,45 @@ body {
     background-color: var(--yellow);
     color: var(--blue);
     font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 
-/* =================================
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--blue);
+}
+
+p {
+    font-family: var(--font-body);
+    color: var(--blue);
+}
+
+/* Regular font */
+.text-regular {
+    font-family: var(--font-display);
+}
+
+/* Outline font */
+.text-outline {
+    font-family: var(--font-outline);
+}
+
+/* Script font */
+.text-script {
+    font-family: var(--font-script);
+}
+
+
+/* =========================================
    MAIN PAGE
-================================= */
+========================================= */
 
 .wedding-page {
     width: 100%;
@@ -82,9 +116,9 @@ body {
 }
 
 
-/* =================================
+/* =========================================
    TOP SECTION
-================================= */
+========================================= */
 
 .top-section {
     width: 100%;
@@ -97,12 +131,20 @@ body {
 .headline-area {
     width: 100%;
     min-height: 180px;
+    text-align: center;
+}
+
+.headline-area h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 7vw, 90px);
+    line-height: 1.1;
+    color: var(--blue);
 }
 
 
-/* =================================
+/* =========================================
    CENTRAL COMPOSITION
-================================= */
+========================================= */
 
 .composition {
     width: 100%;
@@ -124,6 +166,10 @@ body {
 .illustration-area {
     grid-area: illustration;
     min-height: 430px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .side-right {
@@ -132,12 +178,13 @@ body {
 
 .side-content {
     width: 100%;
+    text-align: center;
 }
 
 
-/* =================================
+/* =========================================
    BOTTOM SECTION
-================================= */
+========================================= */
 
 .bottom-section {
     width: 100%;
@@ -150,16 +197,25 @@ body {
     min-height: 65px;
 }
 
+.welcome-area h2 {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 3vw, 34px);
+    line-height: 1.2;
+}
+
 .names-area {
     width: 100%;
     min-height: 65px;
     margin-top: 15px;
+
+    font-family: var(--font-script);
+    font-size: clamp(24px, 4vw, 42px);
 }
 
 
-/* =================================
+/* =========================================
    RESPONSIVE DESIGN
-================================= */
+========================================= */
 
 @media (max-width: 650px) {
 
@@ -169,6 +225,10 @@ body {
 
     .headline-area {
         min-height: 130px;
+    }
+
+    .headline-area h1 {
+        font-size: clamp(38px, 10vw, 60px);
     }
 
     .composition {
@@ -191,6 +251,14 @@ body {
 
     .bottom-section {
         padding-top: 35px;
+    }
+
+    .welcome-area h2 {
+        font-size: 22px;
+    }
+
+    .names-area {
+        font-size: 28px;
     }
 
 }
