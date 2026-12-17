@@ -102,7 +102,7 @@ h1, h2, h3 {
 
 .main-nav {
     width: 100%;
-    padding: 18px 6%;
+    padding: 15px 6%;
     background: var(--blue);
     color: var(--yellow);
     position: relative;
@@ -119,13 +119,13 @@ h1, h2, h3 {
 }
 
 .nav-initial {
-    font-size: 32px;
+    font-size: 40px;
    color: var(--yellow);
    font-family: var(--font-script);
 }
 
 .nav-ampersand {
-    font-size: 20px;
+    font-size: 28px;
    color: var(--yellow);
    font-family: var(--font-script);
 }
@@ -138,7 +138,7 @@ h1, h2, h3 {
 
 .nav-links a {
     font-family: var(--font-script);
-    font-size: 25px;
+    font-size: 40px;
     color: var(--yellow);
     text-decoration: none;
     transition: opacity 0.2s ease;
@@ -189,7 +189,7 @@ h1, h2, h3 {
     position: relative;
     width: 100%;
     height: 100%;
-    margin-top: 100px;
+    margin-top: 60px;
     font-family: var(--font-display);
     font-size: 80px;
     font-weight: normal;
@@ -217,7 +217,7 @@ h1, h2, h3 {
 
 .hero-names {
     font-family: var(--font-script);
-    font-size: clamp(30px, 6vw, 30px);
+    font-size: clamp(50px, 6vw, 50px);
     line-height: 1;
     color: var(--blue);
 }
@@ -399,7 +399,7 @@ h1, h2, h3 {
 }
 
 .welcome-hand-left img {
-    transform: scale(1.7);
+    transform: scale(1.8);
 }
 
 .welcome-hand-right img {
