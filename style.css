@@ -244,6 +244,16 @@ a {
     color: var(--blue);
 }
 
+.welcome-text {
+    font-family: "Wedding regular", sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--blue);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
 
 /* =========================================
    9. WHITE SECTION
