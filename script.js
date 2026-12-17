@@ -1,3 +1,8 @@
+
+/* =========================================
+   1. CURVED HEADLINE
+========================================= */
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const textElement = document.querySelector(".curved-text");
@@ -65,39 +70,63 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+
 /* =========================================
-   WEDDING MAP
+   2. WEDDING MAP
 ========================================= */
 
-const map = L.map('wedding-map', {
-    scrollWheelZoom: false
-}).setView([55.784, 13.285], 14);
+document.addEventListener("DOMContentLoaded", function () {
 
-// Kartans utseende
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd',
-    maxZoom: 20
-}).addTo(map);
+    const mapElement = document.getElementById("wedding-map");
 
-// Anpassad svart markör
-const weddingIcon = L.divIcon({
-    className: 'wedding-marker',
-    html: '<span></span>',
-    iconSize: [16, 16],
-    iconAnchor: [8, 8]
+    // Kontrollera att kartan finns
+    if (!mapElement) return;
+
+    // Kontrollera att Leaflet har laddats
+    if (typeof L === "undefined") {
+        console.error("Leaflet kunde inte laddas.");
+        return;
+    }
+
+    // Skapa kartan
+    const map = L.map("wedding-map", {
+        scrollWheelZoom: false
+    }).setView([55.784, 13.285], 14);
+
+
+    // Svartvit kartdesign
+    L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png",
+        {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            subdomains: "abcd",
+            maxZoom: 20
+        }
+    ).addTo(map);
+
+
+    // Egna markörer
+    const weddingIcon = L.divIcon({
+        className: "wedding-marker",
+        html: "<span></span>",
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+    });
+
+
+    // Örtofta kyrka
+    L.marker([55.784, 13.285], {
+        icon: weddingIcon
+    })
+    .addTo(map)
+    .bindPopup("<strong>Örtofta kyrka</strong><br>Vigsel kl. 14.00");
+
+
+    // Örtofta slott
+    L.marker([55.785, 13.287], {
+        icon: weddingIcon
+    })
+    .addTo(map)
+    .bindPopup("<strong>Örtofta slott</strong><br>Middag och fest");
+
 });
-
-// Örtofta kyrka
-L.marker([55.784, 13.285], {
-    icon: weddingIcon
-})
-.addTo(map)
-.bindPopup('<strong>Örtofta kyrka</strong><br>Vigsel kl. 14.00');
-
-// Örtofta slott
-L.marker([55.785, 13.287], {
-    icon: weddingIcon
-})
-.addTo(map)
-.bindPopup('<strong>Örtofta slott</strong><br>Middag och fest');
