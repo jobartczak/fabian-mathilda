@@ -120,13 +120,13 @@ h1, h2, h3 {
     display: block;
     width: 100%;
     height: auto;
-    margin: 0 auto 5px;
+    margin: 0 auto -35px;
     overflow: visible;
 }
 
 .curved-headline text {
     font-family: var(--font-display);
-    font-size: 80px;
+    font-size: 43px;
     fill: var(--blue);
 }
 
@@ -138,18 +138,20 @@ h1, h2, h3 {
     justify-content: center;
     gap: 18px;
     white-space: nowrap;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-names {
     font-family: var(--font-script);
-    font-size: clamp(40px, 7vw, 50px);
+    font-size: clamp(55px, 7vw, 90px);
     line-height: 1;
     color: var(--blue);
 }
 
 .hero-ampersand {
     font-family: var(--font-script);
-    font-size: 30px;
+    font-size: 45px;
     line-height: 1;
     color: var(--blue);
 }
