@@ -38,9 +38,9 @@
     --soft-yellow: #F8E8A6;
     --white: #FFFFFF;
 
-    --font-display: "Wedding Display", sans-serif;
-    --font-script: "Wedding Script", cursive;
-    --font-body: "Wedding Body", sans-serif;
+    --font-display: "Wedding regular", sans-serif;
+    --font-script: "Wedding outline", cursive;
+    --font-body: "Wedding script", sans-serif;
 }
 
 
