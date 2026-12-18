@@ -270,32 +270,99 @@
              06. RSVP
         ================================== -->
 
-        <section class="rsvp-section" id="osa">
+        
+<section class="rsvp-section" id="osa">
 
-            <div class="rsvp-content">
+    <div class="rsvp-content">
 
-                <h2>Välkommen att fira vår stora dag!</h2>
+        <h2>Välkommen att fira vår stora dag!</h2>
 
-                <p>
-                    Vi hoppas att du vill vara med och göra
-                    vår bröllopsdag alldeles speciell.
-                </p>
+        <p>
+            Vi hoppas att du vill vara med och göra
+            vår bröllopsdag alldeles speciell.
+        </p>
 
-                <p class="rsvp-date">
-                    Information om O.S.A. kommer här.
-                </p>
+        <p class="rsvp-date">
+            Fyll i formuläret nedan för att meddela om du kommer.
+        </p>
 
-                <a class="rsvp-button" href="#osa">
-                    O.S.A.
-                </a>
+        <form class="rsvp-form" id="rsvp-form">
 
+            <div class="rsvp-field">
+                <label for="rsvp-name">Namn *</label>
+                <input
+                    type="text"
+                    id="rsvp-name"
+                    name="name"
+                    placeholder="För- och efternamn"
+                    required
+                >
             </div>
 
-            <div class="rsvp-illustration">
-                <!-- Lägg in din bild här när den är klar -->
+            <div class="rsvp-field">
+                <label for="rsvp-email">E-postadress</label>
+                <input
+                    type="email"
+                    id="rsvp-email"
+                    name="email"
+                    placeholder="Din e-postadress"
+                >
             </div>
 
-        </section>
+            <div class="rsvp-field">
+                <label for="rsvp-attending">Kommer du? *</label>
+                <select
+                    id="rsvp-attending"
+                    name="attending"
+                    required
+                >
+                    <option value="" disabled selected>Välj ett alternativ</option>
+                    <option value="Ja">Ja, jag kommer!</option>
+                    <option value="Nej">Nej, tyvärr kan jag inte komma</option>
+                </select>
+            </div>
+
+            <div class="rsvp-field">
+                <label for="rsvp-diet">Allergier eller specialkost</label>
+                <textarea
+                    id="rsvp-diet"
+                    name="diet"
+                    rows="3"
+                    placeholder="Meddela oss gärna om du har några allergier eller önskemål kring maten."
+                ></textarea>
+            </div>
+
+            <div class="rsvp-field">
+                <label for="rsvp-message">Övrig information</label>
+                <textarea
+                    id="rsvp-message"
+                    name="message"
+                    rows="3"
+                    placeholder="Något annat vi behöver veta?"
+                ></textarea>
+            </div>
+
+            <button class="rsvp-button" type="submit">
+                Skicka O.S.A.
+            </button>
+
+            <p
+                class="rsvp-status"
+                id="rsvp-status"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+    </div>
+
+    <div class="rsvp-illustration">
+        <!-- Lägg in din bild här när den är klar -->
+    </div>
+
+</section>
+
 
 
         <!-- =================================
