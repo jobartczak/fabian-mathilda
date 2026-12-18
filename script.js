@@ -135,6 +135,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
 /* =========================================
    3. SCROLL & SVG ANIMATIONS
 ========================================= */
@@ -160,12 +161,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // Observera element och starta animationen när de kommer in i bild.
-const animatedElements = document.querySelectorAll(`
-    .reveal,
-    .venue-map,
-    .timeline-art,
-    .hero-main-image
-`);
+    const animatedElements = document.querySelectorAll(`
+        .reveal,
+        .venue-map,
+        .timeline-art,
+        .hero-main-image
+    `);
 
     if ("IntersectionObserver" in window) {
 
@@ -194,10 +195,7 @@ const animatedElements = document.querySelectorAll(`
     }
 
 
-   
     // Läs in externa SVG-bilder som inline SVG.
-    // Detta gör att vi kan animera både konturer och fyllning.
-
     document.querySelectorAll(`
         .timeline-art img,
         .hero-main-image img,
@@ -229,17 +227,15 @@ const animatedElements = document.querySelectorAll(`
                 true
             );
 
-            // Behåll bildens befintliga klasser.
+            // Behåll bildens befintliga klasser och storlek.
             if (img.className) {
                 svg.setAttribute("class", img.className);
             }
 
             svg.setAttribute("aria-hidden", "true");
-            svg.removeAttribute("width");
-            svg.removeAttribute("height");
             svg.classList.add("svg-drawing");
 
-            // Lägg animationen på bildens förälder.
+            // Förbered för animation.
             const animationContainer = img.parentElement;
             animationContainer.classList.add("svg-animation-trigger");
 
@@ -263,8 +259,6 @@ const animatedElements = document.querySelectorAll(`
 
                     shape.style.strokeDasharray = "1";
                     shape.style.strokeDashoffset = "1";
-
-                    // Fyllningen börjar samtidigt som konturen.
                     shape.style.fillOpacity = "0";
 
                     shape.style.setProperty(
@@ -278,6 +272,7 @@ const animatedElements = document.querySelectorAll(`
 
             });
 
+            // Byt först ut bilden när allt har förberetts.
             img.replaceWith(svg);
 
         } catch (error) {
@@ -287,9 +282,12 @@ const animatedElements = document.querySelectorAll(`
                 error
             );
 
+            // Originalbilden får ligga kvar om något går fel.
         }
 
     });
+
+});
 
 
 
