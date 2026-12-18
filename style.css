@@ -702,6 +702,86 @@ h1, h2, h3 {
 }
 
 
+/* RSVP FORM */
+
+.rsvp-form {
+    width: 100%;
+    max-width: 500px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+}
+
+.rsvp-field {
+    width: 100%;
+}
+
+.rsvp-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: 16px;
+}
+
+.rsvp-field input,
+.rsvp-field select,
+.rsvp-field textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--blue);
+    border-radius: 0;
+    background: var(--white);
+    color: var(--blue);
+    font-family: var(--font-hand);
+    font-size: 17px;
+    outline: none;
+}
+
+.rsvp-field input,
+.rsvp-field select {
+    min-height: 48px;
+}
+
+.rsvp-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.rsvp-field input:focus,
+.rsvp-field select:focus,
+.rsvp-field textarea:focus {
+    box-shadow: 0 0 0 2px rgba(33, 71, 127, 0.2);
+}
+
+.rsvp-field input::placeholder,
+.rsvp-field textarea::placeholder {
+    color: var(--blue);
+    opacity: 0.55;
+}
+
+.rsvp-form .rsvp-button {
+    align-self: center;
+    background: transparent;
+    cursor: pointer;
+}
+
+.rsvp-form .rsvp-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.rsvp-status {
+    text-align: center;
+    font-size: 17px;
+    min-height: 1.7em;
+    margin-top: 0;
+}
+
+
+
 /* ILLUSTRATION UNDER RSVP TEXT */
 
 .rsvp-illustration {
