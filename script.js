@@ -144,7 +144,7 @@ if (rsvpForm) {
         event.preventDefault();
 
         const submitButton = rsvpForm.querySelector("button[type='submit']");
-        const statusMessage = document.getElementById("rsvp-status");
+      
 
         const formData = {
             name: document.getElementById("rsvp-name").value.trim(),
@@ -171,16 +171,16 @@ if (rsvpForm) {
                     body: JSON.stringify(formData)
                 }
             );
+rsvpForm.style.display = "none";
 
-            statusMessage.textContent =
-                "Tack för ditt svar! Vi ser fram emot att fira med dig.";
+document.getElementById("rsvp-success").classList.add("visible");
 
-            rsvpForm.reset();
+       } catch (error) {
 
-        } catch (error) {
+    alert("Något gick fel. Försök gärna igen.");
 
-            statusMessage.textContent =
-                "Något gick fel. Försök gärna igen.";
+}
+
 
         } finally {
 
