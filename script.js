@@ -131,6 +131,7 @@ L.tileLayer(
 });
 
 
+
 /* =========================================
    RSVP FORM
 ========================================= */
@@ -139,12 +140,44 @@ const rsvpForm = document.getElementById("rsvp-form");
 
 if (rsvpForm) {
 
-    rsvpForm.addEventListener("submit", async function (event) {
+    const submitButton = rsvpForm.querySelector("button[type='submit']");
+    const successMessage = document.getElementById("rsvp-success");
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycbx2w-_ObBy9GyKSRIScPQ3l9byAW-UIVsrfNntR1GkbW7OwtbEYqe2eO-4-dFUmWzc/exec";
+
+    const responseFrame = document.createElement("iframe");
+    responseFrame.name = "rsvp-response-frame";
+    responseFrame.style.display = "none";
+    document.body.appendChild(responseFrame);
+
+    window.addEventListener("message", function(event) {
+
+        if (event.source !== responseFrame.contentWindow) return;
+        if (!event.data || event.data.type !== "rsvp-result") return;
+
+        if (event.data.success) {
+
+            rsvpForm.style.display = "none";
+            successMessage.classList.add("visible");
+            rsvpForm.reset();
+
+        } else {
+
+            alert(
+                "Ditt svar kunde inte sparas. " +
+                (event.data.message || "Försök gärna igen.")
+            );
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Skicka O.S.A.";
+
+        }
+
+    });
+
+    rsvpForm.addEventListener("submit", function(event) {
 
         event.preventDefault();
-
-        const submitButton = rsvpForm.querySelector("button[type='submit']");
-      
 
         const formData = {
             name: document.getElementById("rsvp-name").value.trim(),
@@ -156,40 +189,26 @@ if (rsvpForm) {
 
         submitButton.disabled = true;
         submitButton.textContent = "Skickar...";
-        statusMessage.textContent = "";
 
-        try {
+        const hiddenForm = document.createElement("form");
+        hiddenForm.method = "POST";
+        hiddenForm.action = scriptURL;
+        hiddenForm.target = responseFrame.name;
+        hiddenForm.style.display = "none";
 
-            await fetch(
-                "https://script.google.com/macros/s/AKfycbx2w-_ObBy9GyKSRIScPQ3l9byAW-UIVsrfNntR1GkbW7OwtbEYqe2eO-4-dFUmWzc/exec",
-                {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: {
-                        "Content-Type": "text/plain;charset=UTF-8"
-                    },
-                    body: JSON.stringify(formData)
-                }
-            );
-rsvpForm.style.display = "none";
+        const payload = document.createElement("input");
+        payload.type = "hidden";
+        payload.name = "payload";
+        payload.value = JSON.stringify(formData);
 
-document.getElementById("rsvp-success").classList.add("visible");
+        hiddenForm.appendChild(payload);
+        document.body.appendChild(hiddenForm);
 
-       } catch (error) {
-
-    alert("Något gick fel. Försök gärna igen.");
-
-}
-
-
-        } finally {
-
-            submitButton.disabled = false;
-            submitButton.textContent = "Skicka O.S.A.";
-
-        }
+        hiddenForm.submit();
+        hiddenForm.remove();
 
     });
 
 }
+
 
