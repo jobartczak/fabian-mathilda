@@ -96,40 +96,37 @@ h1, h2, h3 {
 
 
 
+
 /* =========================================
    SVG DRAWING ANIMATION
 ========================================= */
 
-.svg-animation-trigger svg.svg-drawing {
+.svg-animation-trigger {
+    position: relative;
+    display: block;
     overflow: visible;
+}
+
+.svg-animation-trigger img {
+    visibility: hidden;
+}
+
+.svg-animation-trigger svg.svg-drawing {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
 }
 
 .svg-animation-trigger svg .draw-shape {
     stroke: var(--blue);
-    stroke-width: 1.2;
+    stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-
-.svg-animation-trigger.visible svg .draw-shape {
-    animation:
-        draw-and-fill 1.8s ease forwards;
-
-    animation-delay: var(--draw-delay);
-}
-
-@keyframes draw-and-fill {
-    0% {
-        stroke-dashoffset: 1;
-        fill-opacity: 0;
-    }
-
-    100% {
-        stroke-dashoffset: 0;
-        fill-opacity: 1;
-    }
-}
-
 
 
 
@@ -176,9 +173,10 @@ h1, h2, h3 {
 .nav-links a {
     color: var(--yellow);
     text-decoration: none;
+   font-family: var(--font-script);
     border: 1px solid var(--yellow);
     padding: 9px 22px;
-    border-radius: 30px;
+    border-radius: 0px;
     transition: all 0.3s ease;
 }
 
@@ -1252,6 +1250,10 @@ h1, h2, h3 {
     width: 100%;
     height: 100%;
     overflow: visible;
+}
+
+.svg-animation-trigger {
+    flex-shrink: 0;
 }
 
 .timeline-art svg.timeline-art-right {
