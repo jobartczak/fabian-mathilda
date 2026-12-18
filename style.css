@@ -133,15 +133,21 @@ h1, h2, h3 {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 45px;
+    gap: 50px;
 }
 
 .nav-links a {
-    font-family: var(--font-script);
-    font-size: 40px;
     color: var(--yellow);
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    border: 1px solid var(--yellow);
+    padding: 9px 22px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: var(--yellow);
+    color: var(--blue);
 }
 
 .nav-links a:hover {
@@ -452,7 +458,7 @@ h1, h2, h3 {
 
 .timeline-heading h2 {
     font-family: var(--font-script);
-    font-size: 75px;
+    font-size: 80px;
     color: var(--blue);
 }
 
@@ -675,7 +681,7 @@ h1, h2, h3 {
 .faq-list summary {
     cursor: pointer;
     font-family: var(--font-hand);
-    font-size: 30px;
+    font-size: 25px;
     list-style: none;
     position: relative;
     padding-right: 30px;
