@@ -150,10 +150,9 @@ if (rsvpForm) {
     responseFrame.style.display = "none";
     document.body.appendChild(responseFrame);
 
-    window.addEventListener("message", function(event) {
+window.addEventListener("message", function(event) {
 
-        if (event.source !== responseFrame.contentWindow) return;
-        if (!event.data || event.data.type !== "rsvp-result") return;
+    if (!event.data || event.data.type !== "rsvp-result") return;
 
         if (event.data.success) {
 
