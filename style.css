@@ -514,7 +514,7 @@ h1, h2, h3 {
 }
 
 .dress-code-divider {
-    width: 1px;
+    width: 2px;
     background: var(--blue);
     margin: 20px 0;
 }
@@ -682,7 +682,7 @@ h1, h2, h3 {
 .rsvp-button {
     display: inline-block;
     margin-top: 30px;
-    padding: 12px 35px;
+    padding: 5px 30px;
 
     background-color: var(--blue);
     color: var(--yellow);
@@ -690,7 +690,7 @@ h1, h2, h3 {
     text-decoration: none;
 
     font-family: var(--font-script);
-    font-size: 40px;
+    font-size: 25px;
     letter-spacing: 2px;
 
     transition: background 0.3s ease, color 0.3s ease;
@@ -789,14 +789,14 @@ h1, h2, h3 {
     max-width: 500px;
     margin: 35px auto 0;
     padding: 40px 30px;
-    border: 1px solid var(--blue);
+    border: 2px solid var(--blue);
     text-align: center;
     background-color: var(--yellow);
     color: var(--blue);
 }
 
 .rsvp-success h3 {
-    font-family: var(--font-display);
+    font-family: var(--font-script);
     font-size: 28px;
     font-weight: normal;
     margin-bottom: 15px;
