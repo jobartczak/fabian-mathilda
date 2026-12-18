@@ -1,4 +1,3 @@
-
 /* =========================================
    1. CURVED HEADLINE
 ========================================= */
@@ -88,10 +87,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Skapa kartan
-const map = L.map("wedding-map", {
-    scrollWheelZoom: false,
-    zoomControl: true
-}).setView([55.786028, 13.244778], 16);
+    const map = L.map("wedding-map", {
+        scrollWheelZoom: false,
+        zoomControl: true
+    }).setView([55.786028, 13.244778], 16);
 
 
     // Svartvit karta med tydligare kontraster
@@ -150,9 +149,140 @@ const map = L.map("wedding-map", {
 
 
 
+/* =========================================
+   3. SCROLL & SVG ANIMATIONS
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Lägg automatiskt till reveal på utvalda delar av sidan.
+    // Då behöver du inte ändra HTML-strukturen.
+    const revealElements = document.querySelectorAll(`
+        .welcome-text,
+        .welcome-illustration,
+        .timeline-heading,
+        .timeline-item,
+        .dress-code-column,
+        .faq-content > h2,
+        .faq-list,
+        .rsvp-content,
+        .rsvp-illustration
+    `);
+
+    revealElements.forEach(element => {
+        element.classList.add("reveal");
+    });
+
+
+    // Observera element och starta intoningen när de kommer in i bild.
+    const animatedElements = document.querySelectorAll(`
+        .reveal,
+        .venue-map,
+        .timeline-art
+    `);
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    currentObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: "0px 0px -35px 0px"
+        });
+
+        animatedElements.forEach(element => {
+            observer.observe(element);
+        });
+
+    } else {
+        // Fallback för webbläsare utan IntersectionObserver.
+        animatedElements.forEach(element => {
+            element.classList.add("visible");
+        });
+    }
+
+
+    // Läs in tidslinjens externa SVG-bilder som inline SVG.
+    // Det krävs för att kunna animera själva linjerna.
+    document.querySelectorAll(".timeline-art img").forEach(async img => {
+
+        try {
+            const response = await fetch(img.src);
+
+            if (!response.ok) {
+                throw new Error(`SVG kunde inte hämtas: ${img.src}`);
+            }
+
+            const svgText = await response.text();
+            const parser = new DOMParser();
+            const svgDocument = parser.parseFromString(
+                svgText,
+                "image/svg+xml"
+            );
+
+            if (svgDocument.querySelector("parsererror")) {
+                throw new Error(`SVG-filen innehåller ett läsfel: ${img.src}`);
+            }
+
+            const svg = document.importNode(
+                svgDocument.documentElement,
+                true
+            );
+
+            // Behåll bildens storleksklasser och tillgänglighetsinställning.
+            if (img.className) {
+                svg.setAttribute("class", img.className);
+            }
+
+            svg.setAttribute("aria-hidden", "true");
+            svg.removeAttribute("width");
+            svg.removeAttribute("height");
+
+            const shapes = svg.querySelectorAll(
+                "path, line, polyline, polygon, circle, ellipse, rect"
+            );
+
+            shapes.forEach((shape, index) => {
+
+                if (typeof shape.getTotalLength !== "function") return;
+
+                try {
+                    const length = shape.getTotalLength();
+
+                    if (!Number.isFinite(length) || length <= 0) return;
+
+                    shape.classList.add("draw-line");
+                    shape.style.strokeDasharray = `${length}`;
+                    shape.style.strokeDashoffset = `${length}`;
+
+                    // En liten förskjutning gör att linjerna ritas efter varandra.
+                    shape.style.animationDelay = `${index * 0.045}s`;
+
+                } catch (shapeError) {
+                    console.warn("En SVG-linje kunde inte animeras.", shapeError);
+                }
+
+            });
+
+            img.replaceWith(svg);
+
+        } catch (error) {
+            console.error("Kunde inte förbereda SVG-animationen:", error);
+        }
+
+    });
+
+});
+
+
 
 /* =========================================
-   RSVP FORM
+   4. RSVP FORM
 ========================================= */
 
 const rsvpForm = document.getElementById("rsvp-form");
@@ -169,9 +299,9 @@ if (rsvpForm) {
     responseFrame.style.display = "none";
     document.body.appendChild(responseFrame);
 
-window.addEventListener("message", function(event) {
+    window.addEventListener("message", function(event) {
 
-    if (!event.data || event.data.type !== "rsvp-result") return;
+        if (!event.data || event.data.type !== "rsvp-result") return;
 
         if (event.data.success) {
 
@@ -228,5 +358,3 @@ window.addEventListener("message", function(event) {
     });
 
 }
-
-
