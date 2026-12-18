@@ -71,6 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+
 /* =========================================
    2. WEDDING MAP
 ========================================= */
@@ -79,10 +80,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const mapElement = document.getElementById("wedding-map");
 
-    // Kontrollera att kartan finns
     if (!mapElement) return;
 
-    // Kontrollera att Leaflet har laddats
     if (typeof L === "undefined") {
         console.error("Leaflet kunde inte laddas.");
         return;
@@ -90,45 +89,65 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Skapa kartan
     const map = L.map("wedding-map", {
-        scrollWheelZoom: false
+        scrollWheelZoom: false,
+        zoomControl: false
     }).setView([55.784, 13.285], 14);
 
 
-   // Svartvit kartdesign
-L.tileLayer(
-    "https://basemaps.cartocdn.com/rastertiles/light_nolabels/{z}/{x}/{y}.png?key=cb1_5ry2_1_909df3e9fd824101ad318885",
-    {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        maxZoom: 20
-    }
-).addTo(map);
+    // Svartvit karta med tydligare kontraster
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19,
+            className: "wedding-map-tiles"
+        }
+    ).addTo(map);
 
 
-    // Egna markörer
-    const weddingIcon = L.divIcon({
-        className: "wedding-marker",
-        html: "<span></span>",
-        iconSize: [16, 16],
-        iconAnchor: [8, 8]
+    // Egna SVG-ikoner
+    const churchIcon = L.icon({
+        iconUrl: "images/church.svg",
+        iconSize: [48, 48],
+        iconAnchor: [24, 44],
+        popupAnchor: [0, -42]
+    });
+
+    const champagneIcon = L.icon({
+        iconUrl: "images/champagne.svg",
+        iconSize: [48, 48],
+        iconAnchor: [24, 44],
+        popupAnchor: [0, -42]
     });
 
 
     // Örtofta kyrka
-    L.marker([55.784, 13.285], {
-        icon: weddingIcon
+    L.marker([55.786028, 13.244778], {
+        icon: churchIcon
     })
     .addTo(map)
-    .bindPopup("<strong>Örtofta kyrka</strong><br>Vigsel kl. 14.00");
+    .bindPopup(`
+        <div class="wedding-popup">
+            <strong>Örtofta kyrka</strong>
+            <span>Vigsel kl. 14.00</span>
+        </div>
+    `);
 
 
     // Örtofta slott
-    L.marker([55.785, 13.287], {
-        icon: weddingIcon
+    L.marker([55.78444, 13.24528], {
+        icon: champagneIcon
     })
     .addTo(map)
-    .bindPopup("<strong>Örtofta slott</strong><br>Middag och fest");
+    .bindPopup(`
+        <div class="wedding-popup">
+            <strong>Örtofta slott</strong>
+            <span>Middag och fest</span>
+        </div>
+    `);
 
 });
+
 
 
 
