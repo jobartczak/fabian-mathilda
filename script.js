@@ -141,7 +141,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Lägg automatiskt till reveal på utvalda delar av sidan.
     const revealElements = document.querySelectorAll(`
         .welcome-text,
         .welcome-illustration,
@@ -158,8 +157,6 @@ document.addEventListener("DOMContentLoaded", function () {
         element.classList.add("reveal");
     });
 
-
-    // Observera element och starta animationen när de kommer in i bild.
     const animatedElements = document.querySelectorAll(`
         .reveal,
         .venue-map,
@@ -170,12 +167,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if ("IntersectionObserver" in window) {
 
         const observer = new IntersectionObserver((entries, currentObserver) => {
+
             entries.forEach(entry => {
+
                 if (entry.isIntersecting) {
                     entry.target.classList.add("visible");
                     currentObserver.unobserve(entry.target);
                 }
+
             });
+
         }, {
             threshold: 0.15,
             rootMargin: "0px 0px -35px 0px"
@@ -198,7 +199,238 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 /* =========================================
-   4. RSVP FORM
+   4. SVG DRAWING ANIMATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const imageSelectors = `
+        .hero-main-image img,
+        .welcome-illustration img,
+        .timeline-art img
+    `;
+
+    const images = document.querySelectorAll(imageSelectors);
+
+    images.forEach(async img => {
+
+        // Animera endast SVG-bilder.
+        if (!img.src.toLowerCase().includes(".svg")) return;
+
+        try {
+
+            const response = await fetch(img.src);
+
+            if (!response.ok) {
+                throw new Error("SVG kunde inte hämtas: " + img.src);
+            }
+
+            const svgText = await response.text();
+
+            const parser = new DOMParser();
+
+            const svgDocument = parser.parseFromString(
+                svgText,
+                "image/svg+xml"
+            );
+
+            const svg = svgDocument.documentElement;
+
+            if (
+                svg.querySelector("parsererror") ||
+                svg.tagName.toLowerCase() !== "svg"
+            ) {
+                throw new Error("Ogiltig SVG: " + img.src);
+            }
+
+            // Kontrollera att SVG:n har en viewBox.
+            const viewBox = svg.getAttribute("viewBox");
+
+            if (!viewBox) {
+                console.warn("SVG saknar viewBox:", img.src);
+                return;
+            }
+
+            // Behåll bildens befintliga CSS-storlek.
+            const imageStyle = window.getComputedStyle(img);
+
+            const wrapper = document.createElement("span");
+
+            wrapper.className = "svg-animation-trigger";
+
+            wrapper.style.display = "block";
+            wrapper.style.position = "relative";
+            wrapper.style.width = imageStyle.width;
+            wrapper.style.maxWidth = imageStyle.maxWidth;
+            wrapper.style.height = "auto";
+            wrapper.style.aspectRatio =
+                `${img.naturalWidth} / ${img.naturalHeight}`;
+
+            wrapper.style.marginTop = imageStyle.marginTop;
+            wrapper.style.marginRight = imageStyle.marginRight;
+            wrapper.style.marginBottom = imageStyle.marginBottom;
+            wrapper.style.marginLeft = imageStyle.marginLeft;
+
+            wrapper.style.flexShrink = imageStyle.flexShrink;
+            wrapper.style.alignSelf = imageStyle.alignSelf;
+
+            // Lägg wrappern där originalbilden låg.
+            img.parentNode.insertBefore(wrapper, img);
+
+            wrapper.appendChild(img);
+
+            // Behåll originalbilden i layouten,
+            // men gör den osynlig.
+            img.style.visibility = "hidden";
+
+            // Förbered SVG:n som ett separat lager.
+            svg.classList.add("svg-drawing");
+
+            if (img.classList.contains("timeline-art-right")) {
+                svg.classList.add("timeline-art-right");
+            }
+
+            svg.setAttribute("aria-hidden", "true");
+            svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+            svg.style.position = "absolute";
+            svg.style.inset = "0";
+            svg.style.width = "100%";
+            svg.style.height = "100%";
+            svg.style.display = "block";
+            svg.style.overflow = "visible";
+            svg.style.pointerEvents = "none";
+
+            // Hitta SVG:ns fyllda former.
+            const shapes = Array.from(
+                svg.querySelectorAll("path")
+            );
+
+            const animatedShapes = [];
+
+            shapes.forEach((shape, index) => {
+
+                let length;
+
+                try {
+                    length = shape.getTotalLength();
+                } catch (error) {
+                    return;
+                }
+
+                if (!Number.isFinite(length) || length <= 0) {
+                    return;
+                }
+
+                const originalFill =
+                    shape.getAttribute("fill") ||
+                    shape.style.fill ||
+                    "currentColor";
+
+                // Förbered konturen och fyllningen.
+                shape.setAttribute("pathLength", "1");
+
+                shape.style.stroke = originalFill;
+                shape.style.strokeWidth = "1.5";
+                shape.style.strokeLinecap = "round";
+                shape.style.strokeLinejoin = "round";
+
+                shape.style.strokeDasharray = "1";
+                shape.style.strokeDashoffset = "1";
+
+                shape.style.fillOpacity = "0";
+
+                animatedShapes.push({
+                    shape: shape,
+                    delay: Math.min(index * 25, 700)
+                });
+
+            });
+
+            // Lägg SVG-lagret ovanpå originalbilden.
+            wrapper.appendChild(svg);
+
+            if (animatedShapes.length === 0) {
+                img.style.visibility = "visible";
+                svg.remove();
+                wrapper.replaceWith(img);
+                return;
+            }
+
+            // Starta animationen först när bilden syns.
+            const startAnimation = () => {
+
+                animatedShapes.forEach(item => {
+
+                    item.shape.animate(
+                        [
+                            {
+                                strokeDashoffset: 1,
+                                fillOpacity: 0
+                            },
+                            {
+                                strokeDashoffset: 0,
+                                fillOpacity: 1
+                            }
+                        ],
+                        {
+                            duration: 1800,
+                            delay: item.delay,
+                            easing: "ease-in-out",
+                            fill: "forwards"
+                        }
+                    );
+
+                });
+
+            };
+
+            if ("IntersectionObserver" in window) {
+
+                const drawingObserver = new IntersectionObserver(
+                    (entries, observer) => {
+
+                        entries.forEach(entry => {
+
+                            if (entry.isIntersecting) {
+                                startAnimation();
+                                observer.disconnect();
+                            }
+
+                        });
+
+                    },
+                    {
+                        threshold: 0.15
+                    }
+                );
+
+                drawingObserver.observe(wrapper);
+
+            } else {
+
+                startAnimation();
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "SVG-animationen kunde inte laddas:",
+                img.src,
+                error
+            );
+
+        }
+
+    });
+
+});
+
+
+
+/* =========================================
+   5. RSVP FORM
 ========================================= */
 
 const rsvpForm = document.getElementById("rsvp-form");
@@ -211,8 +443,10 @@ if (rsvpForm) {
     const scriptURL = "https://script.google.com/macros/s/AKfycbx2w-_ObBy9GyKSRIScPQ3l9byAW-UIVsrfNntR1GkbW7OwtbEYqe2eO-4-dFUmWzc/exec";
 
     const responseFrame = document.createElement("iframe");
+
     responseFrame.name = "rsvp-response-frame";
     responseFrame.style.display = "none";
+
     document.body.appendChild(responseFrame);
 
     window.addEventListener("message", function(event) {
@@ -255,12 +489,14 @@ if (rsvpForm) {
         submitButton.textContent = "Skickar...";
 
         const hiddenForm = document.createElement("form");
+
         hiddenForm.method = "POST";
         hiddenForm.action = scriptURL;
         hiddenForm.target = responseFrame.name;
         hiddenForm.style.display = "none";
 
         const payload = document.createElement("input");
+
         payload.type = "hidden";
         payload.name = "payload";
         payload.value = JSON.stringify(formData);
