@@ -160,11 +160,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // Observera element och starta animationen när de kommer in i bild.
-    const animatedElements = document.querySelectorAll(`
-        .reveal,
-        .venue-map,
-        .timeline-art
-    `);
+const animatedElements = document.querySelectorAll(`
+    .reveal,
+    .venue-map,
+    .timeline-art,
+    .hero-main-image
+`);
 
     if ("IntersectionObserver" in window) {
 
@@ -193,10 +194,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // Läs in tidslinjens SVG-bilder som inline SVG.
-    // Då kan vi animera formerna inuti bilderna.
+   
+    // Läs in externa SVG-bilder som inline SVG.
+    // Detta gör att vi kan animera både konturer och fyllning.
 
-    document.querySelectorAll(".timeline-art img").forEach(async img => {
+    document.querySelectorAll(`
+        .timeline-art img,
+        .hero-main-image img,
+        .welcome-illustration img
+    `).forEach(async img => {
 
         try {
 
@@ -207,7 +213,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const svgText = await response.text();
-
             const parser = new DOMParser();
 
             const svgDocument = parser.parseFromString(
@@ -216,7 +221,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             if (svgDocument.querySelector("parsererror")) {
-                throw new Error(`SVG-filen innehåller ett läsfel: ${img.src}`);
+                throw new Error(`Fel i SVG-filen: ${img.src}`);
             }
 
             const svg = document.importNode(
@@ -224,7 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 true
             );
 
-            // Behåll bildens klasser.
+            // Behåll bildens befintliga klasser.
             if (img.className) {
                 svg.setAttribute("class", img.className);
             }
@@ -232,8 +237,11 @@ document.addEventListener("DOMContentLoaded", function () {
             svg.setAttribute("aria-hidden", "true");
             svg.removeAttribute("width");
             svg.removeAttribute("height");
+            svg.classList.add("svg-drawing");
 
-            svg.classList.add("timeline-drawing");
+            // Lägg animationen på bildens förälder.
+            const animationContainer = img.parentElement;
+            animationContainer.classList.add("svg-animation-trigger");
 
             const shapes = svg.querySelectorAll(
                 "path, line, polyline, polygon, circle, ellipse, rect"
@@ -251,26 +259,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     shape.classList.add("draw-shape");
 
-                    // Förbered konturen för rit-animationen.
                     shape.setAttribute("pathLength", "1");
 
                     shape.style.strokeDasharray = "1";
                     shape.style.strokeDashoffset = "1";
 
-                    // Dölj fyllningen innan konturen har ritats.
+                    // Fyllningen börjar samtidigt som konturen.
                     shape.style.fillOpacity = "0";
 
-                    // Rita formerna i följd.
                     shape.style.setProperty(
                         "--draw-delay",
-                        `${index * 0.12}s`
+                        `${index * 0.045}s`
                     );
 
                 } catch (shapeError) {
-                    console.warn(
-                        "En SVG-form kunde inte animeras.",
-                        shapeError
-                    );
+                    console.warn("En SVG-form kunde inte animeras.", shapeError);
                 }
 
             });
@@ -288,7 +291,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-});
 
 
 
