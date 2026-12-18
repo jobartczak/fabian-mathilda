@@ -94,6 +94,7 @@ h1, h2, h3 {
     line-height: 1.6;
 }
 
+
 /* =========================================
    SVG DRAWING ANIMATION
 ========================================= */
@@ -110,26 +111,22 @@ h1, h2, h3 {
 }
 
 .timeline-art.visible svg .draw-shape {
-    animation:
-        draw-path 1.8s ease forwards,
-        fill-path 0.4s ease forwards;
-
-    animation-delay:
-        var(--draw-delay),
-        calc(var(--draw-delay) + 1.65s);
+    animation: draw-and-fill 1.8s ease forwards;
+    animation-delay: var(--draw-delay);
 }
 
-@keyframes draw-path {
+@keyframes draw-and-fill {
+    from {
+        stroke-dashoffset: 1;
+        fill-opacity: 0;
+    }
+
     to {
         stroke-dashoffset: 0;
-    }
-}
-
-@keyframes fill-path {
-    to {
         fill-opacity: 1;
     }
 }
+
 
 
 /* =========================================
