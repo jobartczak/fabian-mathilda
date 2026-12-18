@@ -482,6 +482,12 @@ h1, h2, h3 {
     object-fit: contain;
 }
 
+.timeline-art img.timeline-art-right {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
 .timeline-time {
     font-family: var(--font-display);
     font-size: 20px;
@@ -661,14 +667,14 @@ h1, h2, h3 {
 }
 
 .faq-list details {
-    border-bottom: 1px solid rgba(255, 241, 185, 0.65);
+    border-bottom: 2px solid rgba(255, 241, 185, 0.65);
     padding: 20px 0;
 }
 
 .faq-list summary {
     cursor: pointer;
-    font-family: var(--font-hand);
-    font-size: 20px;
+    font-family: var(--font-script);
+    font-size: 30px;
     list-style: none;
     position: relative;
     padding-right: 30px;
@@ -693,7 +699,7 @@ h1, h2, h3 {
 }
 
 .faq-list details p {
-    font-size: 17px;
+    font-size: 20px;
     margin-top: 15px;
     opacity: 1;
     font-family: var(--font-hand);
@@ -794,9 +800,9 @@ h1, h2, h3 {
     display: block;
     width: 100%;
     padding: 13px 15px;
-    border: 1px solid var(--blue);
+    border: 2px solid var(--blue);
     border-radius: 0;
-    background: var(--white);
+    background: var(--yellow);
     color: var(--blue);
     font-family: var(--font-hand);
     font-size: 17px;
