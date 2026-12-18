@@ -1,3 +1,4 @@
+
 /* =========================================
    1. CURVED HEADLINE
 ========================================= */
@@ -18,7 +19,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const radius = 300;
         const letterGap = 2;
 
-        // Skapa varje bokstav separat
         const spans = characters.map(character => {
             const span = document.createElement("span");
             span.textContent = character;
@@ -26,12 +26,10 @@ document.addEventListener("DOMContentLoaded", function () {
             return span;
         });
 
-        // Mät varje bokstavs faktiska bredd
         const widths = spans.map(span =>
             span.getBoundingClientRect().width
         );
 
-        // Räkna ut textens totala bredd
         const totalWidth =
             widths.reduce((sum, width) => sum + width, 0) +
             (characters.length - 1) * letterGap;
@@ -41,10 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
         spans.forEach((span, i) => {
 
             const width = widths[i];
-
-            // Placera bokstavens mittpunkt på cirkelbågen
-            const centerPosition =
-                currentPosition + width / 2;
+            const centerPosition = currentPosition + width / 2;
 
             const angle = centerPosition / radius;
             const degrees = angle * 180 / Math.PI;
@@ -86,14 +81,11 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Skapa kartan
     const map = L.map("wedding-map", {
         scrollWheelZoom: false,
         zoomControl: true
     }).setView([55.786028, 13.244778], 16);
 
-
-    // Svartvit karta med tydligare kontraster
     L.tileLayer(
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
         {
@@ -103,8 +95,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     ).addTo(map);
 
-
-    // Egna SVG-ikoner
     const churchIcon = L.icon({
         iconUrl: "images/church.svg",
         iconSize: [48, 48],
@@ -119,8 +109,6 @@ document.addEventListener("DOMContentLoaded", function () {
         popupAnchor: [0, -42]
     });
 
-
-    // Örtofta kyrka
     L.marker([55.786028, 13.244778], {
         icon: churchIcon
     })
@@ -132,8 +120,6 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     `);
 
-
-    // Örtofta slott
     L.marker([55.78444, 13.24528], {
         icon: champagneIcon
     })
@@ -156,7 +142,6 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
 
     // Lägg automatiskt till reveal på utvalda delar av sidan.
-    // Då behöver du inte ändra HTML-strukturen.
     const revealElements = document.querySelectorAll(`
         .welcome-text,
         .welcome-illustration,
@@ -174,7 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // Observera element och starta intoningen när de kommer in i bild.
+    // Observera element och starta animationen när de kommer in i bild.
     const animatedElements = document.querySelectorAll(`
         .reveal,
         .venue-map,
@@ -200,18 +185,21 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     } else {
-        // Fallback för webbläsare utan IntersectionObserver.
+
         animatedElements.forEach(element => {
             element.classList.add("visible");
         });
+
     }
 
 
-    // Läs in tidslinjens externa SVG-bilder som inline SVG.
-    // Det krävs för att kunna animera själva linjerna.
+    // Läs in tidslinjens SVG-bilder som inline SVG.
+    // Då kan vi animera formerna inuti bilderna.
+
     document.querySelectorAll(".timeline-art img").forEach(async img => {
 
         try {
+
             const response = await fetch(img.src);
 
             if (!response.ok) {
@@ -219,7 +207,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const svgText = await response.text();
+
             const parser = new DOMParser();
+
             const svgDocument = parser.parseFromString(
                 svgText,
                 "image/svg+xml"
@@ -234,7 +224,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 true
             );
 
-            // Behåll bildens storleksklasser och tillgänglighetsinställning.
+            // Behåll bildens klasser.
             if (img.className) {
                 svg.setAttribute("class", img.className);
             }
@@ -242,6 +232,8 @@ document.addEventListener("DOMContentLoaded", function () {
             svg.setAttribute("aria-hidden", "true");
             svg.removeAttribute("width");
             svg.removeAttribute("height");
+
+            svg.classList.add("timeline-drawing");
 
             const shapes = svg.querySelectorAll(
                 "path, line, polyline, polygon, circle, ellipse, rect"
@@ -252,19 +244,33 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (typeof shape.getTotalLength !== "function") return;
 
                 try {
+
                     const length = shape.getTotalLength();
 
                     if (!Number.isFinite(length) || length <= 0) return;
 
-                    shape.classList.add("draw-line");
-                    shape.style.strokeDasharray = `${length}`;
-                    shape.style.strokeDashoffset = `${length}`;
+                    shape.classList.add("draw-shape");
 
-                    // En liten förskjutning gör att linjerna ritas efter varandra.
-                    shape.style.animationDelay = `${index * 0.045}s`;
+                    // Förbered konturen för rit-animationen.
+                    shape.setAttribute("pathLength", "1");
+
+                    shape.style.strokeDasharray = "1";
+                    shape.style.strokeDashoffset = "1";
+
+                    // Dölj fyllningen innan konturen har ritats.
+                    shape.style.fillOpacity = "0";
+
+                    // Rita formerna i följd.
+                    shape.style.setProperty(
+                        "--draw-delay",
+                        `${index * 0.12}s`
+                    );
 
                 } catch (shapeError) {
-                    console.warn("En SVG-linje kunde inte animeras.", shapeError);
+                    console.warn(
+                        "En SVG-form kunde inte animeras.",
+                        shapeError
+                    );
                 }
 
             });
@@ -272,7 +278,12 @@ document.addEventListener("DOMContentLoaded", function () {
             img.replaceWith(svg);
 
         } catch (error) {
-            console.error("Kunde inte förbereda SVG-animationen:", error);
+
+            console.error(
+                "Kunde inte förbereda SVG-animationen:",
+                error
+            );
+
         }
 
     });
