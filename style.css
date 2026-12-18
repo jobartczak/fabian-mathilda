@@ -94,6 +94,43 @@ h1, h2, h3 {
     line-height: 1.6;
 }
 
+/* =========================================
+   SVG DRAWING ANIMATION
+========================================= */
+
+.timeline-art svg.timeline-drawing {
+    overflow: visible;
+}
+
+.timeline-art svg .draw-shape {
+    stroke: var(--blue);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.timeline-art.visible svg .draw-shape {
+    animation:
+        draw-path 1.8s ease forwards,
+        fill-path 0.4s ease forwards;
+
+    animation-delay:
+        var(--draw-delay),
+        calc(var(--draw-delay) + 1.65s);
+}
+
+@keyframes draw-path {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fill-path {
+    to {
+        fill-opacity: 1;
+    }
+}
+
 
 /* =========================================
    4. NAVIGATION
