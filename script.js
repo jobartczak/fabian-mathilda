@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
 const map = L.map("wedding-map", {
     scrollWheelZoom: false,
     zoomControl: true
-}).setView([55.784, 13.285], 14);
+}).setView([55.786028, 13.244778], 16);
 
 
     // Svartvit karta med tydligare kontraster
