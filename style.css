@@ -680,13 +680,28 @@ h1, h2, h3 {
 }
 
 .rsvp-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 35px;
+
     background-color: var(--blue);
     color: var(--yellow);
     border: 1px solid var(--blue);
+
+    color: var(--blue);
+    text-decoration: none;
+
+    font-family: var(--font-script);
+    font-size: 20px;
+    letter-spacing: 2px;
+
+    transition: background 0.3s ease, color 0.3s ease;
     transition: all 0.3s ease;
 }
 
 .rsvp-button:hover {
+    background: var(--blue);
+    color: var(--yellow);
     background-color: var(--yellow);
     color: var(--blue);
     border-color: var(--blue);
