@@ -469,8 +469,17 @@ h1, h2, h3 {
 }
 
 .timeline-art {
-    height: 85px;
+    height: 60px;
     margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timeline-art img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
 }
 
 .timeline-time {
@@ -616,13 +625,13 @@ h1, h2, h3 {
 }
 
 .wedding-popup strong {
-    font-family: "Wedding regular", serif;
+    font-family: var(--font-script);
     font-size: 19px;
     font-weight: normal;
 }
 
 .wedding-popup span {
-    font-family: inherit;
+    font-family: var(--font-hand);
     font-size: 13px;
 }
 
