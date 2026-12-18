@@ -179,7 +179,7 @@ h1, h2, h3 {
     border: 1px solid var(--yellow);
    font-family: var(--font-script);
    font-size: 30px;
-    padding: 4px 22px;
+    padding: 0px 30px;
     border-radius: 0px;
     transition: all 0.3s ease;
 }
