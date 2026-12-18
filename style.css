@@ -1,4 +1,3 @@
-
 /* =========================================
    1. CUSTOM FONTS
 ========================================= */
@@ -150,9 +149,6 @@ h1, h2, h3 {
     color: var(--blue);
 }
 
-.nav-links a:hover {
-    opacity: 0.6;
-}
 
 
 /* =========================================
@@ -453,7 +449,7 @@ h1, h2, h3 {
 .timeline-heading {
     text-align: center;
     margin-bottom: 0px;
-   margin-top: 20px;
+    margin-top: 20px;
 }
 
 .timeline-heading h2 {
@@ -1104,4 +1100,170 @@ h1, h2, h3 {
         font-size: 34px;
     }
 
+}
+
+
+
+/* =========================================
+   14. SUBTLE ANIMATIONS
+========================================= */
+
+/* Sektioner som tonas in när de kommer in i bild */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 1.3s ease,
+        transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Liten fördröjning mellan tidslinjens två delar */
+.timeline-item:nth-child(2) {
+    transition-delay: 0.18s;
+}
+
+/* Hero: elementen kommer in i en lugn sekvens */
+.hero-content > .curved-container,
+.hero-content > .hero-names-row,
+.hero-content > .hero-image-row {
+    opacity: 0;
+    animation: heroFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-content > .curved-container {
+    animation-delay: 0.2s;
+}
+
+.hero-content > .hero-names-row {
+    animation-delay: 0.65s;
+}
+
+.hero-content > .hero-image-row {
+    animation-delay: 1.1s;
+}
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mjuk hover på navigationsknapparna */
+.nav-links a {
+    transition:
+        background-color 0.45s ease,
+        color 0.45s ease,
+        border-color 0.45s ease;
+}
+
+.nav-links a:hover {
+    background-color: var(--yellow);
+    color: var(--blue);
+    border-color: var(--yellow);
+}
+
+/* Mjuk hover även på O.S.A.-knappen */
+.rsvp-button {
+    transition:
+        background-color 0.45s ease,
+        color 0.45s ease,
+        border-color 0.45s ease;
+}
+
+/* Kartan tonas in separat */
+.venue-map {
+    opacity: 0;
+    transform: translateY(15px);
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.venue-map.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Illustrationerna tonas in medan linjerna ritas fram */
+.timeline-art {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.timeline-art.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.timeline-art svg.timeline-art-right {
+    width: 150px;
+    height: 150px;
+}
+
+/* Själva linjeritningen styrs med stroke-dashoffset i JavaScript */
+.timeline-art.visible svg .draw-line {
+    animation: drawLine 2.8s ease forwards;
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Tillgänglighet: respektera användarens inställning för reducerad rörelse */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .reveal.visible,
+    .venue-map,
+    .venue-map.visible,
+    .timeline-art,
+    .timeline-art.visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .hero-content > .curved-container,
+    .hero-content > .hero-names-row,
+    .hero-content > .hero-image-row {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .nav-links a,
+    .rsvp-button {
+        transition: none;
+    }
+
+    .timeline-art svg .draw-line {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+    }
 }
