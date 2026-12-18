@@ -135,9 +135,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-
 /* =========================================
-   3. SCROLL & SVG ANIMATIONS
+   3. SCROLL & REVEAL ANIMATIONS
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -194,137 +193,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-    
-/* =========================================
-   4. SVG-ANIMATIONER
-========================================= */
-
-document.querySelectorAll(`
-    .timeline-art img,
-    .hero-main-image img,
-    .welcome-illustration img
-`).forEach(async img => {
-
-    try {
-        const response = await fetch(img.src);
-
-        if (!response.ok) {
-            throw new Error(`Kunde inte läsa SVG: ${img.src}`);
-        }
-
-        const svgText = await response.text();
-
-        const parser = new DOMParser();
-        const svgDocument = parser.parseFromString(
-            svgText,
-            "image/svg+xml"
-        );
-
-        const svg = svgDocument.documentElement;
-
-        if (svg.querySelector("parsererror")) {
-            throw new Error(`Ogiltig SVG: ${img.src}`);
-        }
-
-        // Behåll bildens ursprungliga storlek och placering
-        const computedStyle = window.getComputedStyle(img);
-
-        svg.setAttribute("class", img.className);
-        svg.setAttribute("aria-hidden", "true");
-
-        svg.style.width = computedStyle.width;
-        svg.style.height = computedStyle.height;
-        svg.style.maxWidth = computedStyle.maxWidth;
-        svg.style.display = computedStyle.display;
-        svg.style.verticalAlign = computedStyle.verticalAlign;
-
-        // Gör SVG:n responsiv utan att ändra dess proportioner
-        svg.style.overflow = "visible";
-
-        const shapes = svg.querySelectorAll(`
-            path, line, polyline, polygon,
-            circle, ellipse, rect
-        `);
-
-        shapes.forEach((shape, index) => {
-
-            // Hämta formens befintliga fyllningsfärg
-            const fill = shape.getAttribute("fill") ||
-                         shape.style.fill ||
-                         "currentColor";
-
-            // Beräkna längden på formen
-            if (typeof shape.getTotalLength !== "function") return;
-
-            let length;
-
-            try {
-                length = shape.getTotalLength();
-            } catch (error) {
-                return;
-            }
-
-            if (!Number.isFinite(length) || length <= 0) return;
-
-            // Förbered konturen
-            shape.setAttribute("pathLength", "1");
-            shape.style.stroke = fill;
-            shape.style.strokeWidth = "1";
-            shape.style.strokeDasharray = "1";
-            shape.style.strokeDashoffset = "1";
-            shape.style.fillOpacity = "0";
-
-            // Samma starttid och längd för kontur och fyllning
-            const delay = index * 0.035;
-            const duration = 1.1;
-
-            shape.animate(
-                [
-                    {
-                        strokeDashoffset: "1",
-                        fillOpacity: 0
-                    },
-                    {
-                        strokeDashoffset: "0",
-                        fillOpacity: 1
-                    }
-                ],
-                {
-                    duration: duration * 1000,
-                    delay: delay * 1000,
-                    easing: "ease-in-out",
-                    fill: "forwards"
-                }
-            );
-        });
-
-        // Aktivera animationen först när bilden visas
-        const container = img.parentElement;
-        container.classList.add("svg-animation-trigger");
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    svg.classList.add("svg-visible");
-                    observer.disconnect();
-                }
-            });
-        }, {
-            threshold: 0.15
-        });
-
-        // Ersätt bilden med den animerade SVG:n
-        img.replaceWith(svg);
-
-        observer.observe(container);
-
-    } catch (error) {
-        console.error("SVG-animationen kunde inte laddas:", error);
-    }
 });
-
-
 
 
 
