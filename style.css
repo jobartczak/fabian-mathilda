@@ -687,12 +687,10 @@ h1, h2, h3 {
     background-color: var(--blue);
     color: var(--yellow);
     border: 1px solid var(--blue);
-
-    color: var(--blue);
     text-decoration: none;
 
     font-family: var(--font-script);
-    font-size: 20px;
+    font-size: 40px;
     letter-spacing: 2px;
 
     transition: background 0.3s ease, color 0.3s ease;
@@ -700,8 +698,6 @@ h1, h2, h3 {
 }
 
 .rsvp-button:hover {
-    background: var(--blue);
-    color: var(--yellow);
     background-color: var(--yellow);
     color: var(--blue);
     border-color: var(--blue);
@@ -783,6 +779,36 @@ h1, h2, h3 {
     font-size: 17px;
     min-height: 1.7em;
     margin-top: 0;
+}
+
+/* RSVP SUCCESS MESSAGE */
+
+.rsvp-success {
+    display: none;
+    width: 100%;
+    max-width: 500px;
+    margin: 35px auto 0;
+    padding: 40px 30px;
+    border: 1px solid var(--blue);
+    text-align: center;
+    background-color: var(--yellow);
+    color: var(--blue);
+}
+
+.rsvp-success h3 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.rsvp-success p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.rsvp-success.visible {
+    display: block;
 }
 
 
