@@ -88,10 +88,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Skapa kartan
-    const map = L.map("wedding-map", {
-        scrollWheelZoom: false,
-        zoomControl: false
-    }).setView([55.784, 13.285], 14);
+const map = L.map("wedding-map", {
+    scrollWheelZoom: false,
+    zoomControl: true
+}).setView([55.784, 13.285], 14);
 
 
     // Svartvit karta med tydligare kontraster
