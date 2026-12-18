@@ -178,8 +178,8 @@ h1, h2, h3 {
     text-decoration: none;
     border: 1px solid var(--yellow);
    font-family: var(--font-script);
-   font-size: 35px;
-    padding: 9px 22px;
+   font-size: 30px;
+    padding: 4px 22px;
     border-radius: 0px;
     transition: all 0.3s ease;
 }
