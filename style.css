@@ -469,7 +469,7 @@ h1, h2, h3 {
 }
 
 .timeline-art {
-    height: 60px;
+    height: 200px;
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
@@ -477,8 +477,8 @@ h1, h2, h3 {
 }
 
 .timeline-art img {
-    width: 60px;
-    height: 60px;
+    width: 200px;
+    height: 200px;
     object-fit: contain;
 }
 
@@ -626,13 +626,13 @@ h1, h2, h3 {
 
 .wedding-popup strong {
     font-family: var(--font-script);
-    font-size: 19px;
+    font-size: 25px;
     font-weight: normal;
 }
 
 .wedding-popup span {
     font-family: var(--font-hand);
-    font-size: 13px;
+    font-size: 18px;
 }
 
 
@@ -751,7 +751,7 @@ h1, h2, h3 {
     text-decoration: none;
 
     font-family: var(--font-script);
-    font-size: 25px;
+    font-size: 30px;
     letter-spacing: 2px;
 
     transition: background 0.3s ease, color 0.3s ease;
@@ -785,7 +785,7 @@ h1, h2, h3 {
     display: block;
     margin-bottom: 8px;
     font-family: var(--font-script);
-    font-size: 25px;
+    font-size: 30px;
 }
 
 .rsvp-field input,
