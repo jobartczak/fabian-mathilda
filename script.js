@@ -129,3 +129,67 @@ L.tileLayer(
     .bindPopup("<strong>Örtofta slott</strong><br>Middag och fest");
 
 });
+
+
+/* =========================================
+   RSVP FORM
+========================================= */
+
+const rsvpForm = document.getElementById("rsvp-form");
+
+if (rsvpForm) {
+
+    rsvpForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const submitButton = rsvpForm.querySelector("button[type='submit']");
+        const statusMessage = document.getElementById("rsvp-status");
+
+        const formData = {
+            name: document.getElementById("rsvp-name").value.trim(),
+            email: document.getElementById("rsvp-email").value.trim(),
+            attending: document.getElementById("rsvp-attending").value,
+            diet: document.getElementById("rsvp-diet").value.trim(),
+            message: document.getElementById("rsvp-message").value.trim()
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Skickar...";
+        statusMessage.textContent = "";
+
+        try {
+
+            await fetch(
+                "https://script.google.com/macros/s/AKfycbx2w-_ObBy9GyKSRIScPQ3l9byAW-UIVsrfNntR1GkbW7OwtbEYqe2eO-4-dFUmWzc/exec",
+                {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "text/plain;charset=UTF-8"
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            statusMessage.textContent =
+                "Tack för ditt svar! Vi ser fram emot att fira med dig.";
+
+            rsvpForm.reset();
+
+        } catch (error) {
+
+            statusMessage.textContent =
+                "Något gick fel. Försök gärna igen.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Skicka O.S.A.";
+
+        }
+
+    });
+
+}
+
